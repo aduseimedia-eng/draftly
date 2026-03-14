@@ -1,0 +1,3146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Draftly – by AduseiMedia</title>
+<!-- Cal Sans (headlines) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,400&family=Raleway:wght@300;400;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Josefin+Sans:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Nunito:wght@300;400;600;700&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Cal Sans';
+  src: url('https://cdn.jsdelivr.net/npm/cal-sans@1.0.1/fonts/CalSans-SemiBold.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/npm/cal-sans@1.0.1/fonts/CalSans-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ── Light (default) theme ── */
+  --bg:#f4f6fb;
+  --bg2:#ffffff;
+  --bg3:#eef1f8;
+  --nav-w:72px;
+  --panel-w:380px;
+  --border:#e2e6f0;
+  --border2:#c8d0e0;
+  --text:#111827;
+  --text2:#374151;
+  --text3:#6b7280;
+  --accent:#4f6ef7;
+  --accent2:#3b55e6;
+  --accent-glow:rgba(79,110,247,0.18);
+  --surface:#f9fafb;
+  --surface2:#f0f3fb;
+  --surface3:#e5e9f5;
+  --radius:12px;
+  --radius-sm:8px;
+  --font-ui:'Inter',sans-serif;
+  --font-head:'Cal Sans','Inter',sans-serif;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.14);
+  --transition:0.18s ease;
+}
+html,body{height:100%;overflow:hidden;font-family:var(--font-ui);background:var(--bg);color:var(--text)}
+button{cursor:pointer;font-family:var(--font-ui)}
+input,textarea,select{font-family:var(--font-ui)}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ═══════════════════════════════════════════════
+   TOP NAVBAR
+═══════════════════════════════════════════════ */
+.topnav{
+  height:68px;
+  background:linear-gradient(135deg,#0a1628 0%,#0d2147 40%,#112966 70%,#0e2554 100%);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px 0 20px;
+  z-index:100;
+  flex-shrink:0;
+  box-shadow:0 2px 16px rgba(0,0,0,0.25);
+}
+.topnav-left{display:flex;align-items:center;gap:12px}
+.topnav-logo-box{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,#4f8ef7,#6eb0ff);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-weight:800;font-size:15px;color:#fff;
+  box-shadow:0 0 18px rgba(79,142,247,0.45);
+  flex-shrink:0;
+}
+.topnav-brand{
+  display:flex;flex-direction:column;gap:0;
+}
+.topnav-brand-name{
+  font-family:var(--font-head);font-size:16px;font-weight:800;
+  color:#ffffff;letter-spacing:.3px;line-height:1.1;
+}
+.topnav-brand-sub{
+  font-size:10px;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:.6px;
+}
+.topnav-right{display:flex;align-items:center;gap:8px}
+.topnav-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;font-weight:600;
+  border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.85);
+  cursor:pointer;
+  transition:all var(--transition);
+  white-space:nowrap;
+}
+.topnav-pill:hover{background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3)}
+.topnav-dl{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 18px;
+  border-radius:20px;
+  font-size:12px;font-weight:700;
+  border:none;
+  background:linear-gradient(135deg,#4f8ef7,#2563eb);
+  color:#fff;
+  cursor:pointer;
+  transition:all var(--transition);
+  box-shadow:0 2px 12px rgba(79,142,247,0.4);
+  white-space:nowrap;
+}
+.topnav-dl:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(79,142,247,0.55)}
+.topnav-divider{width:1px;height:24px;background:rgba(255,255,255,0.15);margin:0 2px}
+
+/* ═══════════════════════════════════════════════
+   APP SHELL — FULL HEIGHT BELOW NAVBAR
+═══════════════════════════════════════════════ */
+.app-wrapper{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+}
+.app{
+  display:grid;
+  grid-template-columns:var(--nav-w) var(--panel-w) 1fr;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+}
+
+/* ═══════════════════════════════════════════════
+   LEFT ICON NAV
+═══════════════════════════════════════════════ */
+.sidenav{
+  background:#ffffff;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 0;
+  gap:4px;
+  z-index:10;
+  overflow-y:auto;
+}
+.nav-group{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  width:100%;
+}
+.nav-sep{
+  width:32px;height:1px;background:var(--border);
+  margin:8px 0;
+}
+.nav-btn{
+  width:52px;height:52px;
+  border:none;background:transparent;
+  border-radius:var(--radius-sm);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#9ca3af;
+  transition:all var(--transition);
+  position:relative;
+}
+.nav-btn .nav-icon{font-size:18px;line-height:1;transition:transform var(--transition)}
+.nav-btn .nav-label{font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;line-height:1}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn:hover .nav-icon{transform:translateY(-1px)}
+.nav-btn.active{background:rgba(79,110,247,0.1);color:var(--accent2)}
+.nav-btn.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:24px;background:var(--accent);border-radius:0 3px 3px 0;
+}
+.nav-bottom{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+
+/* ═══════════════════════════════════════════════
+   MIDDLE PANEL
+═══════════════════════════════════════════════ */
+.mid-panel{
+  background:#ffffff;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.mid-header{
+  padding:20px 20px 0;
+  flex-shrink:0;
+}
+.mid-header h2{
+  font-family:var(--font-head);font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:2px;
+}
+.mid-header p{font-size:12px;color:var(--text3);margin-bottom:16px}
+.mid-scroll{
+  flex:1;overflow-y:auto;padding:0 20px 20px;
+}
+/* Show/hide panels */
+.tab-section{display:none}
+.tab-section.active{display:block}
+
+/* ═══════════════════════════════════════════════
+   FORM COMPONENTS
+═══════════════════════════════════════════════ */
+.field{margin-bottom:14px}
+.field label{
+  display:block;font-size:11px;font-weight:600;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.8px;
+  margin-bottom:5px;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:9px 12px;color:var(--text);font-size:13.5px;
+  transition:border-color var(--transition),box-shadow var(--transition);
+  outline:none;appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236b7591' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:32px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--accent-glow);
+  background:var(--surface2);
+}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field input::placeholder,.field textarea::placeholder{color:var(--text3)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.section-label{
+  font-size:11px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--accent2);
+  padding:16px 0 10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.section-label:first-child{padding-top:4px}
+
+.add-btn{
+  background:rgba(79,110,247,0.08);color:var(--accent2);
+  border:1px solid rgba(79,110,247,0.25);
+  border-radius:6px;padding:3px 10px;
+  font-size:11px;font-weight:600;
+  transition:all var(--transition);
+}
+.add-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Entry cards */
+.entry-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;margin-bottom:10px;
+  transition:border-color var(--transition);
+}
+.entry-card:hover{border-color:var(--border2)}
+.entry-card .card-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
+}
+.card-tag{
+  background:rgba(79,110,247,0.1);color:var(--accent2);
+  border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.remove-btn{
+  background:rgba(239,68,68,0.1);color:#f87171;
+  border:none;border-radius:6px;padding:3px 9px;
+  font-size:11px;font-weight:600;transition:all var(--transition);
+}
+.remove-btn:hover{background:#ef4444;color:#fff}
+
+/* Toggle rows */
+.toggle-list{display:flex;flex-direction:column;gap:6px}
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+}
+.toggle-label{font-size:13px;color:var(--text2);font-weight:500}
+.switch{position:relative;width:38px;height:21px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;background:var(--surface3);
+  border-radius:21px;cursor:pointer;transition:.2s;
+}
+.slider::before{
+  content:'';position:absolute;width:15px;height:15px;
+  left:3px;top:3px;background:#fff;border-radius:50%;
+  transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,0.3);
+}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(17px)}
+
+/* Color swatches */
+.color-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.swatch{
+  width:28px;height:28px;border-radius:50%;
+  border:3px solid transparent;cursor:pointer;
+  transition:all var(--transition);
+  box-shadow:0 1px 4px rgba(0,0,0,0.18),inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+.swatch:hover{transform:scale(1.15)}
+.swatch.active{border-color:#111;transform:scale(1.2);box-shadow:0 2px 10px rgba(0,0,0,0.25)}
+.hex-row{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 10px;background:#fff;
+  border:1.5px solid var(--border2);border-radius:var(--radius-sm);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.hex-row label{font-size:10px;font-weight:700;color:var(--text3);white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.hex-row input[type=color]{
+  width:28px;height:26px;
+  border:1.5px solid var(--border2);
+  padding:1px 2px;
+  border-radius:5px;cursor:pointer;
+  background:#fff;
+  flex-shrink:0;
+}
+.hex-row input[type=text]{
+  flex:1;min-width:0;background:transparent;border:none;
+  color:var(--text);font-family:'Fira Code',monospace;font-size:12px;
+  outline:none;padding:2px 0;
+}
+.hex-apply{
+  background:var(--accent);color:#fff;border:none;
+  border-radius:5px;padding:4px 10px;font-size:10px;font-weight:700;
+  cursor:pointer;transition:all var(--transition);flex-shrink:0;white-space:nowrap;
+}
+.hex-apply:hover{background:var(--accent2)}
+
+/* Font cards */
+.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.font-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;
+  transition:all var(--transition);
+}
+.font-card:hover{border-color:var(--accent)}
+.font-card.active{border-color:var(--accent);background:rgba(79,110,247,0.07)}
+.font-card .fn{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.font-card .fs{font-size:15px;color:var(--text)}
+
+/* Template grid */
+.tmpl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px}
+.tmpl-card{
+  border:2px solid var(--border);border-radius:var(--radius-sm);
+  cursor:pointer;overflow:hidden;transition:all var(--transition);
+  background:var(--surface);
+}
+.tmpl-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tmpl-card.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,110,247,0.15)}
+.tmpl-thumb{height:72px;position:relative;overflow:hidden}
+.tmpl-name{
+  font-size:10px;font-weight:700;text-align:center;
+  padding:5px 4px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;
+}
+.tmpl-card.active .tmpl-name{color:var(--accent2)}
+
+/* Photo upload */
+.photo-zone{
+  display:flex;align-items:center;gap:14px;
+  padding:14px;background:var(--surface);
+  border:1.5px dashed var(--border2);border-radius:var(--radius);
+  margin-bottom:16px;cursor:pointer;transition:border-color var(--transition);
+}
+.photo-zone:hover{border-color:var(--accent)}
+.photo-circle{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--surface3);border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;overflow:hidden;
+}
+.photo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.photo-info{flex:1}
+.photo-info strong{display:block;font-size:13px;color:var(--text);margin-bottom:3px}
+.photo-info span{font-size:11px;color:var(--text3)}
+.photo-btns{display:flex;gap:6px;margin-top:6px}
+
+/* Drag handle */
+.drag-handle{font-size:14px;color:var(--text3);cursor:grab;padding:0 4px;user-select:none}
+.drag-handle:active{cursor:grabbing}
+.entry-card.over{border-color:var(--accent);background:rgba(79,110,247,0.04)}
+.entry-card.dragging{opacity:.4}
+
+/* ATS Panel */
+.ats-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;margin-bottom:14px;
+}
+.ats-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ats-label{font-size:12px;font-weight:700;color:var(--text)}
+.ats-ring{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.ats-ring.poor{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.ats-ring.fair{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.ats-ring.good{background:linear-gradient(135deg,#10b981,#059669)}
+.ats-items{display:flex;flex-direction:column;gap:5px}
+.ats-item{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:var(--text2);line-height:1.4}
+.ats-item .icon{flex-shrink:0;font-size:12px;margin-top:1px}
+
+/* CL para drag */
+.cl-para-list{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.cl-para-item{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  cursor:grab;user-select:none;
+}
+.cl-para-item:active{cursor:grabbing}
+.cl-para-item span{flex:1;font-size:12px;font-weight:500;color:var(--text2)}
+.cl-para-num{font-size:10px;font-weight:700;color:var(--text3);background:var(--surface3);padding:2px 7px;border-radius:4px}
+
+/* CL template mini grid */
+.cl-tmpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.cl-tmpl-card{
+  border:2px solid var(--border);border-radius:8px;
+  cursor:pointer;overflow:hidden;transition:all var(--transition);
+  background:var(--surface);
+}
+.cl-tmpl-card:hover{border-color:var(--accent2)}
+.cl-tmpl-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.cl-tmpl-preview{height:42px;position:relative;overflow:hidden}
+.cl-tmpl-name{font-size:9px;font-weight:700;text-align:center;padding:4px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px}
+.cl-tmpl-card.active .cl-tmpl-name{color:var(--accent2)}
+
+/* Btn styles */
+.btn{
+  padding:8px 16px;border-radius:var(--radius-sm);border:none;
+  font-family:var(--font-ui);font-size:13px;font-weight:600;
+  transition:all var(--transition);cursor:pointer;white-space:nowrap;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px var(--accent-glow)}
+.btn-ghost{background:var(--surface2);color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--surface3);color:var(--text)}
+.btn-danger-ghost{background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2)}
+.btn-danger-ghost:hover{background:#ef4444;color:#fff}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-xs{padding:3px 9px;font-size:11px}
+
+/* Info card */
+.dev-card{
+  background:linear-gradient(135deg,#1e3a5f,#2563a0);
+  border:1px solid rgba(79,110,247,0.15);
+  border-radius:var(--radius);padding:16px;margin-top:20px;
+}
+.dev-card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dev-avatar{width:34px;height:34px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dev-name{font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff}
+.dev-title{font-size:10px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:.5px}
+.dev-links{display:flex;flex-direction:column;gap:7px}
+.dev-link{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,0.7);transition:color var(--transition)}
+.dev-link:hover{color:#fff}
+.dev-link svg{flex-shrink:0;opacity:.75}
+
+/* ═══════════════════════════════════════════════
+   RIGHT PREVIEW PANEL
+═══════════════════════════════════════════════ */
+.preview-panel{
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  overflow:hidden;
+  min-height:0;
+}
+.preview-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  background:#ffffff;border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.preview-tabs-row{display:flex;gap:6px}
+.preview-tab{
+  padding:6px 14px;border-radius:20px;border:none;
+  font-size:12px;font-weight:600;transition:all var(--transition);
+  background:var(--surface2);color:var(--text3);cursor:pointer;
+}
+.preview-tab.active{background:var(--accent);color:#fff;box-shadow:0 3px 10px var(--accent-glow)}
+.preview-actions{display:flex;gap:6px;align-items:center}
+/* The scrollable canvas — this is where pages live */
+.preview-canvas{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:28px 20px 40px;
+  background:#e8ecf5;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(79,110,247,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(79,110,247,0.04) 0%, transparent 50%);
+}
+/* Outer container sized to scaled visual height so scroll track is correct */
+.preview-canvas-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  /* min-height keeps it taller than viewport so scroll always works */
+  min-height:100%;
+}
+/* Scale wrapper: 794px wide canvas, scaled to fit */
+.preview-scale-wrap{
+  transform-origin:top center;
+  width:794px;
+  flex-shrink:0;
+  /* margin-bottom gives space after last page */
+  margin-bottom:24px;
+}
+/* CV PANE */
+#cv-pane{display:block}
+#cl-pane{display:none}
+
+/* ═══════════════════════════════════════════════
+   CV PAGE
+═══════════════════════════════════════════════ */
+.cv-page{
+  width:794px;height:1123px;background:#fff;
+  box-sizing:border-box;overflow:hidden;position:relative;
+  flex-shrink:0;
+  box-shadow:0 4px 24px rgba(0,0,0,0.12),0 1px 4px rgba(0,0,0,0.08);
+  border-radius:3px;
+  page-break-after:always;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.cv-page+.cv-page{margin-top:20px}
+.cv-page-footer{
+  position:absolute;bottom:0;left:0;right:0;
+  height:52px;background:#fff;
+  border-top:1px solid #e5e7eb;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;z-index:20;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.cv-page-footer .footer-name{font-size:10px;color:#aaa;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.cv-page-footer .pg-num{font-size:10px;color:#aaa;font-family:'Inter',sans-serif;font-weight:600}
+
+/* ═══════════════════════════════════════════════
+   CV TEMPLATES — ALL 14
+═══════════════════════════════════════════════ */
+
+/* ── shared ── */
+.cv-classic,.cv-creative,.cv-executive,.cv-minimal,.cv-corporate,.cv-bold,.cv-elegant,.cv-academic,.cv-magazine{width:794px;box-sizing:border-box;background:#fff}
+.cv-modern,.cv-professional,.cv-tech,.cv-sidebar,.cv-infographic{width:794px;box-sizing:border-box}
+
+/* ── Continuation pages: split templates render full-width (no sidebar) ── */
+.cv-page .cv-modern[style*="display:block"],
+.cv-page .cv-infographic[style*="display:block"],
+.cv-page .cv-sidebar[style*="display:block"],
+.cv-page .cv-tech[style*="display:block"],
+.cv-page .cv-professional[style*="display:block"]{display:block !important;background:#fff !important;}
+.cv-page .cv-modern[style*="display:block"] .cv-main,
+.cv-page .cv-infographic[style*="display:block"] .cv-main,
+.cv-page .cv-sidebar[style*="display:block"] .cv-main{padding:18px 52px 20px !important;background:#fff !important;}
+.cv-page .cv-tech[style*="display:block"] .cv-maincol,
+.cv-page .cv-professional[style*="display:block"] .cv-maincol{padding:18px 52px 20px !important;background:#fff !important;}
+
+/* --- CLASSIC --- */
+.cv-classic{font-family:var(--cv-font,'Libre Baskerville,serif');color:#1a1a2e}
+.cv-classic .cv-head{background:var(--th,#2c3e50);color:#fff;padding:38px 52px;text-align:center}
+.cv-classic .cv-name{font-size:28px;font-weight:700;letter-spacing:1px;margin:0}
+.cv-classic .cv-role{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.85;margin-top:6px;font-weight:600}
+.cv-classic .cv-contact{font-size:12px;opacity:.8;margin-top:9px;line-height:1.6}
+.cv-classic .cv-body{padding:36px 52px 40px}
+.cv-classic .s-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--th,#2c3e50);border-bottom:2px solid var(--th,#2c3e50);padding-bottom:6px;margin:22px 0 12px}
+.cv-classic .s-title:first-child{margin-top:0}
+.cv-classic .summary-txt{font-size:13.5px;line-height:1.75;color:#444;text-align:justify}
+.cv-classic .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-classic .skill-badge{background:var(--th,#2c3e50);color:#fff;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600}
+.cv-classic .exp-item{margin-bottom:14px}
+.cv-classic .exp-role{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.cv-classic .exp-co{font-size:12px;color:#666;font-style:italic;margin-bottom:4px}
+.cv-classic .exp-desc{font-size:12.5px;line-height:1.7;color:#555;text-align:justify}
+.cv-classic .exp-point{margin-left:16px;line-height:1.7;font-size:12.5px;color:#555}
+.cv-classic .exp-point-num{font-weight:700;color:var(--th,#2c3e50);margin-right:4px}
+.cv-classic .edu-item{margin-bottom:10px}
+.cv-classic .edu-deg{font-size:13.5px;font-weight:700}
+.cv-classic .edu-school{font-size:12px;color:#555}
+
+/* --- MODERN (left sidebar) --- */
+.cv-modern{font-family:var(--cv-font,'Raleway,sans-serif');display:grid;grid-template-columns:255px 1fr;background:#fff}
+.cv-modern .cv-side{background:var(--th,#e94560);color:#fff;padding:44px 32px;box-sizing:border-box;overflow:hidden}
+.cv-modern .cv-main{padding:44px 46px;background:#fff;box-sizing:border-box;overflow:hidden}
+.cv-modern .cv-name{font-size:22px;font-weight:800;line-height:1.2;margin:0;word-break:break-word}
+.cv-modern .cv-role{font-size:9px;letter-spacing:2.5px;opacity:.85;text-transform:uppercase;margin-top:6px;margin-bottom:26px;font-weight:700}
+.cv-modern .cv-contact-i{font-size:11px;margin-bottom:10px;opacity:.95;line-height:1.5;font-weight:500;word-break:break-word}
+.cv-modern .ss-title{font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.78;border-bottom:1.5px solid rgba(255,255,255,.38);padding-bottom:7px;margin:20px 0 12px}
+.cv-modern .ss-skill{font-size:12px;margin-bottom:8px;font-weight:500;line-height:1.5}
+.cv-modern .ms-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#333;border-bottom:2px solid var(--th,#e94560);padding-bottom:7px;margin:20px 0 12px}
+.cv-modern .ms-title:first-child{margin-top:0}
+.cv-modern .summary-txt{font-size:13px;line-height:1.8;color:#444;text-align:justify}
+.cv-modern .exp-item{margin-bottom:14px}
+.cv-modern .exp-role{font-size:13px;font-weight:800;margin-bottom:2px}
+.cv-modern .exp-co{font-size:11px;color:#666;margin-bottom:4px;font-weight:600}
+.cv-modern .exp-desc{font-size:12px;color:#555;line-height:1.7;text-align:justify}
+.cv-modern .exp-point{margin-left:14px;line-height:1.7;font-size:12px;color:#555;margin-bottom:3px;text-align:justify}
+.cv-modern .exp-point-num{font-weight:800;color:var(--th,#e94560);margin-right:4px}
+.cv-modern .edu-item{margin-bottom:12px}
+.cv-modern .edu-deg{font-size:13px;font-weight:800;margin-bottom:2px}
+.cv-modern .edu-school{font-size:11px;color:#555}
+.cv-modern .edu-yr{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;font-style:italic}
+
+/* --- PROFESSIONAL --- */
+.cv-professional{font-family:var(--cv-font,'Montserrat,sans-serif');background:#fff}
+.cv-professional .cv-head{background:var(--th,#134e5e);padding:38px 52px;display:flex;align-items:center;gap:26px;box-sizing:border-box}
+.cv-professional .cv-avatar{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:800;flex-shrink:0;overflow:hidden}
+.cv-professional .cv-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cv-professional .cv-name{font-size:24px;font-weight:800;color:#fff;margin:0 0 4px}
+.cv-professional .cv-role{font-size:9px;color:rgba(255,255,255,.9);letter-spacing:2px;text-transform:uppercase;margin-top:4px;font-weight:700}
+.cv-professional .cv-contact{font-size:11px;color:rgba(255,255,255,.82);margin-top:8px;line-height:1.6}
+.cv-professional .cv-cols{display:grid;grid-template-columns:1fr 235px;box-sizing:border-box}
+.cv-professional .cv-maincol{padding:34px 44px;box-sizing:border-box}
+.cv-professional .cv-sidecol{background:#f0f4f7;padding:34px 30px;box-sizing:border-box}
+.cv-professional .s-title{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#1a3a50;border-left:3px solid var(--th,#134e5e);padding-left:10px;margin:20px 0 12px}
+.cv-professional .s-title:first-child{margin-top:0}
+.cv-professional .summary-txt{font-size:13px;line-height:1.8;color:#555;text-align:justify}
+.cv-professional .exp-item{margin-bottom:15px}
+.cv-professional .exp-role{font-size:13px;font-weight:800;margin-bottom:2px}
+.cv-professional .exp-co{font-size:11px;color:#666;margin-bottom:4px;font-weight:600}
+.cv-professional .exp-desc{font-size:12px;color:#666;line-height:1.7;text-align:justify}
+.cv-professional .exp-point{margin-left:14px;line-height:1.7;font-size:12px;color:#666;margin-bottom:3px;text-align:justify}
+.cv-professional .exp-point-num{font-weight:800;color:var(--th,#134e5e);margin-right:4px}
+.cv-professional .skill-bar{margin-bottom:10px}
+.cv-professional .skill-name{font-size:11px;font-weight:700;margin-bottom:4px}
+.cv-professional .skill-track{height:4px;background:#ddd;border-radius:2px}
+.cv-professional .skill-fill{height:4px;background:var(--th,#134e5e);border-radius:2px}
+.cv-professional .edu-item{margin-bottom:13px}
+.cv-professional .edu-deg{font-size:13px;font-weight:800;margin-bottom:2px}
+.cv-professional .edu-school{font-size:11px;color:#555}
+.cv-professional .edu-yr{font-size:10px;color:#999;font-style:italic;margin-top:2px}
+
+/* --- CREATIVE --- */
+.cv-creative{font-family:var(--cv-font,'Josefin Sans,sans-serif')}
+.cv-creative .cv-head{background:var(--th,#f7971e);padding:42px 52px 50px;position:relative;overflow:hidden;box-sizing:border-box}
+.cv-creative .cv-head::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07);right:-40px;top:-60px;pointer-events:none}
+.cv-creative .cv-name{font-size:30px;font-weight:700;letter-spacing:1px;color:#fff;position:relative;z-index:1;margin:0}
+.cv-creative .cv-role{font-size:11px;letter-spacing:2.5px;color:rgba(255,255,255,.85);text-transform:uppercase;margin-top:7px;font-weight:600;position:relative;z-index:1}
+.cv-creative .cv-contact{font-size:12px;color:rgba(255,255,255,.78);margin-top:9px;line-height:1.6;position:relative;z-index:1}
+.cv-creative .cv-body{padding:34px 52px 40px}
+.cv-creative .s-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin:20px 0 10px;border-bottom:1px solid #e5e5e5;padding-bottom:6px}
+.cv-creative .s-title:first-child{margin-top:0}
+.cv-creative .summary-txt{font-size:13.5px;line-height:1.8;color:#444;text-align:justify}
+.cv-creative .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-creative .skill-badge{background:var(--th,#f7971e);color:#fff;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600}
+.cv-creative .exp-item{margin-bottom:15px;padding-left:12px;border-left:3px solid var(--th,#f7971e)}
+.cv-creative .exp-role{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.cv-creative .exp-co{font-size:12px;color:#666;margin-bottom:4px;font-weight:600}
+.cv-creative .exp-desc{font-size:12.5px;color:#555;line-height:1.7;text-align:justify}
+.cv-creative .exp-point{margin-left:14px;line-height:1.7;font-size:12.5px;color:#555;text-align:justify}
+.cv-creative .exp-point-num{font-weight:700;color:var(--th,#f7971e);margin-right:4px}
+.cv-creative .edu-item{margin-bottom:10px}
+.cv-creative .edu-deg{font-size:13.5px;font-weight:700}
+.cv-creative .edu-school{font-size:12px;color:#555}
+
+/* --- EXECUTIVE --- */
+.cv-executive{font-family:var(--cv-font,'Cormorant Garamond,serif')}
+.cv-executive .cv-head{background:var(--th,#1f1c2c);padding:46px 60px;text-align:center;border-bottom:3px solid rgba(255,255,255,.2);box-sizing:border-box}
+.cv-executive .cv-name{font-size:30px;font-weight:700;color:#fff;letter-spacing:2px;margin:0 0 6px}
+.cv-executive .cv-role{font-size:9px;color:rgba(255,255,255,.7);letter-spacing:3px;text-transform:uppercase;margin-top:7px;font-weight:700}
+.cv-executive .cv-contact{font-size:11px;color:rgba(255,255,255,.72);margin-top:10px;letter-spacing:.3px;line-height:1.6}
+.cv-executive .cv-body{padding:38px 60px 40px}
+.cv-executive .s-divider{display:flex;align-items:center;gap:14px;margin:20px 0 14px}
+.cv-executive .s-line{flex:1;height:1px;background:rgba(0,0,0,.12)}
+.cv-executive .s-title{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#999;white-space:nowrap}
+.cv-executive .summary-txt{font-size:13.5px;line-height:1.9;color:#444;font-style:italic;text-align:center}
+.cv-executive .exp-item{margin-bottom:16px}
+.cv-executive .exp-role{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.cv-executive .exp-co{font-size:11px;color:#999;font-style:italic;margin-bottom:5px}
+.cv-executive .exp-desc{font-size:12.5px;color:#555;line-height:1.8;text-align:justify}
+.cv-executive .exp-point{margin-left:14px;line-height:1.8;font-size:12px;color:#555;margin-bottom:4px;text-align:justify}
+.cv-executive .exp-point-num{font-weight:800;color:var(--th,#1f1c2c);margin-right:5px}
+.cv-executive .skills-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:8px}
+.cv-executive .skill-badge{background:var(--th,#1f1c2c);color:#fff;padding:4px 11px;font-size:10px;letter-spacing:.8px;border-radius:3px;font-weight:700}
+.cv-executive .edu-item{margin-bottom:12px;text-align:center}
+.cv-executive .edu-deg{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.cv-executive .edu-school{font-size:11px;color:#666;font-style:italic}
+
+/* --- MINIMAL --- */
+.cv-minimal{font-family:var(--cv-font,'DM Sans,sans-serif');color:#111}
+.cv-minimal .cv-head{padding:38px 52px 22px;border-left:5px solid var(--th,#111);box-sizing:border-box}
+.cv-minimal .cv-name{font-size:26px;font-weight:800;color:#111;letter-spacing:-.5px;margin:0}
+.cv-minimal .cv-role{font-size:11px;color:#888;margin-top:5px;font-weight:500}
+.cv-minimal .cv-contact{font-size:11px;color:#bbb;margin-top:8px;line-height:1.6}
+.cv-minimal .cv-body{padding:22px 52px 40px}
+.cv-minimal .s-title{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ccc;margin:18px 0 9px}
+.cv-minimal .s-title:first-child{margin-top:0}
+.cv-minimal .summary-txt{font-size:13.5px;line-height:1.8;color:#333;text-align:justify}
+.cv-minimal .exp-item{margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid #f0f0f0}
+.cv-minimal .exp-item:last-child{border-bottom:none}
+.cv-minimal .exp-role{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.cv-minimal .exp-co{font-size:11px;color:#bbb;margin-bottom:4px}
+.cv-minimal .exp-desc{font-size:12.5px;line-height:1.8;color:#555;text-align:justify}
+.cv-minimal .exp-point{margin-left:14px;line-height:1.8;font-size:12.5px;color:#555;text-align:justify}
+.cv-minimal .exp-point-num{font-weight:700;color:var(--th,#111);margin-right:4px}
+.cv-minimal .edu-item{margin-bottom:10px}
+.cv-minimal .edu-deg{font-size:13.5px;font-weight:700}
+.cv-minimal .edu-school{font-size:12px;color:#555;font-weight:500}
+.cv-minimal .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-minimal .skill-badge{background:var(--th,#111);color:#fff;padding:3px 9px;border-radius:3px;font-size:11px;font-weight:600}
+
+/* --- TECH --- */
+.cv-tech{font-family:var(--cv-font,'Fira Code,monospace');background:#0d1117;color:#c9d1d9}
+.cv-tech .cv-head{background:#010409;padding:42px 52px;border-bottom:2px solid #30363d;box-sizing:border-box}
+.cv-tech .cv-name{font-size:23px;font-weight:800;color:#58a6ff;margin:0 0 4px}
+.cv-tech .cv-name::before{content:'$ ';color:#7ee787}
+.cv-tech .cv-role{font-size:9px;color:#8b949e;margin-top:6px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.cv-tech .cv-role::before{content:'// '}
+.cv-tech .cv-contact{font-size:11px;color:#8b949e;margin-top:9px;line-height:1.6}
+.cv-tech .cv-cols{display:grid;grid-template-columns:1fr 225px;box-sizing:border-box}
+.cv-tech .cv-maincol{padding:34px 46px;box-sizing:border-box}
+.cv-tech .cv-sidecol{background:#010409;padding:34px 30px;border-left:2px solid #30363d;box-sizing:border-box}
+.cv-tech .s-title{font-size:10px;font-weight:800;color:#7ee787;margin:22px 0 12px;letter-spacing:1.5px;text-transform:uppercase}
+.cv-tech .s-title::before{content:'## '}
+.cv-tech .s-title:first-child{margin-top:0}
+.cv-tech .summary-txt{font-size:12.5px;line-height:1.8;color:#8b949e;text-align:justify}
+.cv-tech .exp-item{margin-bottom:16px;padding-left:12px;border-left:2px solid #30363d}
+.cv-tech .exp-role{font-size:13px;font-weight:800;color:#c9d1d9;margin-bottom:2px}
+.cv-tech .exp-co{font-size:11px;color:#7ee787;margin-bottom:4px;font-weight:600}
+.cv-tech .exp-desc{font-size:12px;color:#8b949e;line-height:1.7;text-align:justify}
+.cv-tech .exp-point{margin-left:14px;line-height:1.7;font-size:12px;color:#8b949e;margin-bottom:3px;text-align:justify}
+.cv-tech .exp-point-num{font-weight:800;color:#7ee787;margin-right:5px}
+.cv-tech .skill-tag{display:inline-block;background:#161b22;border:1px solid #30363d;color:#c9d1d9;padding:4px 9px;border-radius:4px;font-size:11px;margin:3px 3px 3px 0;font-weight:700}
+.cv-tech .edu-item{margin-bottom:13px}
+.cv-tech .edu-deg{font-size:13px;font-weight:800;color:#c9d1d9;margin-bottom:2px}
+.cv-tech .edu-school{font-size:11px;color:#adbac7}
+
+/* --- CORPORATE --- */
+.cv-corporate{font-family:var(--cv-font,'Montserrat,sans-serif');color:#111}
+.cv-corporate .cv-head{background:var(--th,#003366);padding:30px 52px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;box-sizing:border-box}
+.cv-corporate .cv-head-left{flex:1;min-width:0}
+.cv-corporate .cv-name{font-size:22px;font-weight:800;color:#fff;letter-spacing:.5px;margin:0}
+.cv-corporate .cv-role{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.8);text-transform:uppercase;margin-top:5px;font-weight:700}
+.cv-corporate .cv-contact-i{font-size:10px;color:rgba(255,255,255,.75);margin-bottom:3px;line-height:1.5;text-align:right}
+.cv-corporate .cv-body{padding:30px 52px 40px}
+.cv-corporate .s-title{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--th,#003366);display:inline-block;padding:4px 10px;margin:18px 0 10px;border-radius:3px}
+.cv-corporate .s-title:first-child{margin-top:0}
+.cv-corporate .summary-txt{font-size:13px;line-height:1.8;color:#444;text-align:justify}
+.cv-corporate .exp-item{margin-bottom:15px;border-left:3px solid var(--th,#003366);padding-left:12px}
+.cv-corporate .exp-role{font-size:13px;font-weight:800;margin-bottom:2px}
+.cv-corporate .exp-co{font-size:11px;color:#666;margin-bottom:4px}
+.cv-corporate .exp-desc{font-size:12.5px;line-height:1.7;color:#555;text-align:justify}
+.cv-corporate .exp-point{margin-left:14px;line-height:1.7;font-size:12.5px;color:#555;text-align:justify}
+.cv-corporate .exp-point-num{font-weight:700;color:var(--th,#003366);margin-right:4px}
+.cv-corporate .edu-item{margin-bottom:10px}
+.cv-corporate .edu-deg{font-size:13px;font-weight:700}
+.cv-corporate .edu-school{font-size:12px;color:#555}
+.cv-corporate .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-corporate .skill-badge{background:var(--th,#003366);color:#fff;padding:3px 9px;font-size:11px;border-radius:3px;font-weight:600}
+
+/* --- SIDEBAR --- */
+.cv-sidebar{font-family:var(--cv-font,'Poppins,sans-serif');display:grid;grid-template-columns:245px 1fr;background:#fff}
+.cv-sidebar .cv-side{background:var(--th,#7c3aed);color:#fff;padding:42px 30px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.cv-sidebar .cv-main{padding:42px 44px;background:#fff;box-sizing:border-box;overflow:hidden}
+.cv-sidebar .cv-avatar{width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;margin:0 auto 18px;overflow:hidden;flex-shrink:0}
+.cv-sidebar .cv-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cv-sidebar .cv-name{font-size:18px;font-weight:800;line-height:1.2;margin-bottom:5px;text-align:center;word-break:break-word}
+.cv-sidebar .cv-role{font-size:8px;letter-spacing:2px;opacity:.85;text-transform:uppercase;margin-bottom:24px;font-weight:700;text-align:center}
+.cv-sidebar .ss-title{font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.72;border-bottom:1.5px solid rgba(255,255,255,.3);padding-bottom:7px;margin:18px 0 12px}
+.cv-sidebar .cv-contact-i{font-size:10px;margin-bottom:8px;opacity:.9;line-height:1.5;font-weight:500;word-break:break-word}
+.cv-sidebar .ms-title{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#222;border-bottom:3px solid var(--th,#7c3aed);padding-bottom:7px;margin:20px 0 13px}
+.cv-sidebar .ms-title:first-child{margin-top:0}
+.cv-sidebar .summary-txt{font-size:12.5px;line-height:1.8;color:#444;text-align:justify}
+.cv-sidebar .exp-item{margin-bottom:15px}
+.cv-sidebar .exp-role{font-size:13px;font-weight:800;color:#111;margin-bottom:2px}
+.cv-sidebar .exp-co{font-size:11px;color:#666;margin-bottom:4px;font-weight:600}
+.cv-sidebar .exp-desc{font-size:11.5px;line-height:1.7;color:#555;text-align:justify}
+.cv-sidebar .exp-point{margin-left:14px;line-height:1.7;font-size:11.5px;color:#555;margin-bottom:3px;text-align:justify}
+.cv-sidebar .exp-point-num{font-weight:800;color:var(--th,#7c3aed);margin-right:4px}
+.cv-sidebar .edu-item{margin-bottom:11px}
+.cv-sidebar .edu-deg{font-size:12px;font-weight:800;margin-bottom:2px}
+.cv-sidebar .edu-school{font-size:10px;color:rgba(255,255,255,.8)}
+.cv-sidebar .edu-yr{font-size:9px;color:rgba(255,255,255,.5);margin-top:1px;font-style:italic}
+
+/* universal bullet list & refs */
+.cv-bullet-list{list-style:none;margin:6px 0 0;padding:0}
+.cv-bullet-list li{display:flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.7;padding:1px 0}
+.cv-bullet-list li::before{content:'•';color:var(--th,#2c3e50);font-size:14px;flex-shrink:0;line-height:1;margin-top:2px}
+.edu-yr{font-size:11px;opacity:.75;margin-top:2px;font-style:italic}
+.cv-bold .edu-yr,.cv-tech .edu-yr{color:#aaa;opacity:1}
+.cv-modern .edu-yr,.cv-sidebar .edu-yr,.cv-infographic .edu-yr{color:rgba(255,255,255,.5);opacity:1}
+.refs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.ref-item{border-left:3px solid var(--th,#2c3e50);padding-left:9px}
+.ref-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.ref-meta{font-size:11px;opacity:.78;margin-top:1px;line-height:1.4}
+.ref-none{font-size:12px;color:#888;font-style:italic}
+.ref-none{font-size:12px;color:#888;font-style:italic}
+
+/* ═══════════════════════════════════════════════
+   COVER LETTER TEMPLATES
+═══════════════════════════════════════════════ */
+.cl-wrap{width:794px;height:1123px;font-family:var(--cl-font,'Carlito,sans-serif');font-size:14.5px;color:#111;background:#fff;box-sizing:border-box;overflow:hidden;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.cl-classic{padding:100px 88px 64px;line-height:1.5}
+.cl-modern{display:grid;grid-template-columns:7px 1fr}
+.cl-modern .cl-stripe{background:var(--cl-color,#2c3e50)}
+.cl-modern .cl-main{padding:72px 72px 56px 64px}
+.cl-modern .cl-sender-header{margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid #e0e0e0}
+.cl-modern .cl-sender-name{font-size:20px;font-weight:800;color:var(--cl-color,#2c3e50);letter-spacing:.3px}
+.cl-modern .cl-sender-meta{font-size:11px;color:#666;margin-top:2px}
+.cl-minimal{padding:72px 88px 56px;line-height:1.6}
+.cl-minimal .cl-top-rule{height:3px;background:var(--cl-color,#2c3e50);width:44px;margin-bottom:36px}
+.cl-minimal .cl-sender-header{margin-bottom:28px}
+.cl-minimal .cl-sender-name{font-size:17px;font-weight:700;color:#111}
+.cl-minimal .cl-sender-meta{font-size:11px;color:#888;margin-top:2px}
+.cl-creative{padding:0;line-height:1.5}
+.cl-creative .cl-header-block{background:var(--cl-color,#f7971e);padding:32px 64px 24px;color:#fff}
+.cl-creative .cl-sender-name{font-size:24px;font-weight:800;letter-spacing:.5px;color:#fff}
+.cl-creative .cl-sender-meta{font-size:11px;opacity:.85;margin-top:3px;color:#fff}
+.cl-creative .cl-body{padding:36px 64px 36px}
+.cl-corporate{padding:0;line-height:1.5}
+.cl-corporate .cl-accent-bar{height:5px;background:var(--cl-color,#2c3e50)}
+.cl-corporate .cl-header-block{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 64px 18px;border-bottom:1px solid #e8e8e8}
+.cl-corporate .cl-sender-name{font-size:17px;font-weight:800;color:var(--cl-color,#2c3e50);text-transform:uppercase;letter-spacing:1.2px}
+.cl-corporate .cl-sender-meta{font-size:10px;color:#666;margin-top:2px;line-height:1.5}
+.cl-corporate .cl-ref-block{text-align:right;font-size:10px;color:#888;line-height:1.5}
+.cl-corporate .cl-body{padding:32px 64px 36px}
+.cl-executive{padding:0;line-height:1.55}
+.cl-executive .cl-letterhead{text-align:center;padding:44px 88px 20px;border-bottom:2px solid var(--cl-color,#1f1c2c)}
+.cl-executive .cl-sender-name{font-size:22px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--cl-color,#1f1c2c)}
+.cl-executive .cl-sender-meta{font-size:11px;color:#888;margin-top:5px;letter-spacing:.8px}
+.cl-executive .cl-body{padding:36px 88px 44px}
+.cl-wrap .cl-date{font-size:13px;color:#666;margin-bottom:18px}
+.cl-wrap .cl-to-block{font-size:13.5px;color:#111;margin-bottom:14px;line-height:1.4}
+.cl-wrap .cl-subject{font-size:13.5px;font-weight:700;color:#111;margin-bottom:14px}
+.cl-wrap .cl-salutation{font-size:13.5px;color:#111;margin-bottom:14px}
+.cl-wrap .cl-para{font-size:13.5px;color:#333;margin-bottom:13px;text-align:justify;text-justify:inter-word;line-height:1.5}
+.cl-wrap .cl-closing{font-size:13.5px;color:#111;margin-top:14px;margin-bottom:0}
+.cl-wrap .cl-sig-space{height:40px}
+.cl-wrap .cl-sig-name{font-size:13.5px;font-weight:700;color:#111;margin-bottom:2px}
+.cl-wrap .cl-sender-contact{font-size:12px;color:#666;line-height:1.4}
+
+/* ═══════════════════════════════════════════════
+   NEW TEMPLATES: BOLD, ELEGANT, ACADEMIC, MAGAZINE, INFOGRAPHIC
+═══════════════════════════════════════════════ */
+
+/* --- BOLD --- */
+.cv-bold{font-family:var(--cv-font,'Montserrat,sans-serif');background:#111;color:#eee;width:794px;box-sizing:border-box;min-height:100%}
+/* Ensure the cv-page itself turns dark when bold is active */
+.cv-page:has(.cv-bold){background:#111 !important}
+.cv-bold .cv-head{background:var(--th,#b31217);padding:44px 52px 36px;position:relative;box-sizing:border-box}
+.cv-bold .cv-name{font-size:30px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#fff;margin:0}
+.cv-bold .cv-role{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.82);text-transform:uppercase;margin-top:8px;font-weight:700}
+.cv-bold .cv-contact{font-size:11px;color:rgba(255,255,255,.72);margin-top:9px;line-height:1.6}
+.cv-bold .cv-body{padding:32px 52px 40px}
+.cv-bold .s-title{font-size:10px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#ddd;margin:20px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--th,#b31217)}
+.cv-bold .s-title:first-child{margin-top:0}
+.cv-bold .summary-txt{font-size:13px;line-height:1.8;color:#bbb;text-align:justify}
+.cv-bold .exp-item{margin-bottom:15px;border-left:4px solid var(--th,#b31217);padding-left:12px}
+.cv-bold .exp-role{font-size:13px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.cv-bold .exp-co{font-size:11px;color:#888;font-weight:600;margin-bottom:4px}
+.cv-bold .exp-desc{font-size:12px;color:#aaa;line-height:1.7;text-align:justify}
+.cv-bold .exp-point{margin-left:14px;line-height:1.7;font-size:12px;color:#aaa;text-align:justify}
+.cv-bold .exp-point-num{font-weight:700;color:var(--th,#b31217);margin-right:4px}
+.cv-bold .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-bold .skill-badge{border:2px solid var(--th,#b31217);color:#ccc;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:3px}
+.cv-bold .edu-item{margin-bottom:10px}
+.cv-bold .edu-deg{font-size:13px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:2px}
+.cv-bold .edu-school{font-size:12px;color:#bbb}
+.cv-bold .edu-yr{font-size:11px;color:#666;font-style:italic;margin-top:1px}
+
+/* --- ELEGANT --- */
+.cv-elegant{font-family:var(--cv-font,'Cormorant Garamond,serif');background:#fff;color:#1a1a2e;width:794px;box-sizing:border-box}
+.cv-elegant .cv-head{padding:44px 56px 20px;box-sizing:border-box}
+.cv-elegant .cv-name{font-size:32px;font-weight:700;letter-spacing:3px;color:#1a1a2e;text-transform:uppercase;margin:0}
+.cv-elegant .cv-role{font-size:10px;letter-spacing:3px;color:#bbb;text-transform:uppercase;margin-top:6px;font-weight:500;font-style:italic}
+.cv-elegant .cv-contact{font-size:11px;color:#bbb;margin-top:8px;letter-spacing:.3px;line-height:1.6}
+.cv-elegant .cv-accent{width:52px;height:2.5px;background:var(--th,#2d1b69);margin-top:14px;margin-bottom:0}
+.cv-elegant .cv-body{padding:28px 56px 40px}
+.cv-elegant .s-title{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin:20px 0 10px;padding-bottom:5px;border-bottom:1px solid #e8e8e8}
+.cv-elegant .s-title:first-child{margin-top:0}
+.cv-elegant .summary-txt{font-size:14px;line-height:1.9;color:#444;font-style:italic;text-align:justify}
+.cv-elegant .exp-item{margin-bottom:16px}
+.cv-elegant .exp-role{font-size:13.5px;font-weight:800;color:#1a1a2e;letter-spacing:.2px;margin-bottom:2px}
+.cv-elegant .exp-co{font-size:11px;color:#bbb;font-style:italic;margin-bottom:4px}
+.cv-elegant .exp-desc{font-size:12.5px;line-height:1.8;color:#555;text-align:justify}
+.cv-elegant .exp-point{margin-left:16px;line-height:1.8;font-size:12.5px;color:#555;text-align:justify}
+.cv-elegant .exp-point-num{font-weight:700;color:var(--th,#2d1b69);margin-right:4px}
+.cv-elegant .skills-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.cv-elegant .skill-badge{background:var(--th,#2d1b69);color:#fff;padding:3px 10px;font-size:10px;letter-spacing:.6px;border-radius:2px;font-weight:600}
+.cv-elegant .edu-item{margin-bottom:10px}
+.cv-elegant .edu-deg{font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:2px}
+.cv-elegant .edu-school{font-size:12px;color:#888;font-style:italic}
+
+/* --- ACADEMIC --- */
+.cv-academic{font-family:var(--cv-font,'Libre Baskerville,serif');background:#fff;color:#1a2e1a;width:794px;box-sizing:border-box}
+.cv-academic .cv-head{padding:38px 60px 22px;text-align:center;border-bottom:2px solid var(--th,#1b4332);box-sizing:border-box}
+.cv-academic .cv-name{font-size:24px;font-weight:700;color:#1a2e1a;letter-spacing:2px;text-transform:uppercase;margin:0}
+.cv-academic .cv-role{font-size:11px;color:#777;font-style:italic;margin-top:6px;font-weight:500}
+.cv-academic .cv-contact{font-size:11px;color:#aaa;margin-top:8px;line-height:1.6}
+.cv-academic .cv-body{padding:30px 60px 40px}
+.cv-academic .s-title{font-size:10px;font-weight:700;color:#1a2e1a;border-bottom:1.5px solid var(--th,#1b4332);padding-bottom:5px;margin:20px 0 10px;letter-spacing:1px;text-transform:uppercase}
+.cv-academic .s-title:first-child{margin-top:0}
+.cv-academic .summary-txt{font-size:13.5px;line-height:1.8;color:#333;text-align:justify}
+.cv-academic .exp-item{margin-bottom:16px}
+.cv-academic .exp-role{font-size:13.5px;font-weight:800;color:#1a2e1a;margin-bottom:2px}
+.cv-academic .exp-co{font-size:11px;color:#777;font-style:italic;margin-bottom:4px}
+.cv-academic .exp-desc{font-size:12.5px;line-height:1.8;color:#444;text-align:justify}
+.cv-academic .exp-point{margin-left:16px;line-height:1.8;font-size:12.5px;color:#444;text-align:justify}
+.cv-academic .exp-point-num{font-weight:700;color:var(--th,#1b4332);margin-right:4px}
+.cv-academic .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-academic .skill-badge{border:1.5px solid var(--th,#1b4332);color:var(--th,#1b4332);padding:3px 9px;font-size:11px;border-radius:2px;font-weight:600;background:#fff}
+.cv-academic .edu-item{margin-bottom:10px}
+.cv-academic .edu-deg{font-size:13.5px;font-weight:700;color:#1a2e1a;margin-bottom:2px}
+.cv-academic .edu-school{font-size:12px;color:#666;font-style:italic}
+
+/* --- MAGAZINE --- */
+.cv-magazine{font-family:var(--cv-font,'Raleway,sans-serif');background:#fff;color:#111;width:794px;box-sizing:border-box}
+.cv-magazine .cv-head{display:flex;align-items:stretch;width:794px;overflow:hidden;box-sizing:border-box}
+.cv-magazine .cv-head-left{width:560px;flex-shrink:0;padding:40px 44px;background:var(--th,#e8225a);color:#fff;box-sizing:border-box}
+.cv-magazine .cv-head-right{width:234px;flex-shrink:0;padding:20px 20px;background:#fff;border-bottom:4px solid var(--th,#e8225a);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.cv-magazine .cv-name{font-size:28px;font-weight:800;letter-spacing:.5px;margin:0;color:#fff;line-height:1.1}
+.cv-magazine .cv-role{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;margin-top:7px;opacity:.85;font-weight:700;color:#fff}
+.cv-magazine .cv-contact{font-size:10px;color:#666;line-height:1.8}
+.cv-magazine .cv-contact-label{font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--th,#e8225a);margin-bottom:2px;margin-top:8px;display:block}
+.cv-magazine .cv-contact-label:first-child{margin-top:0}
+.cv-magazine .cv-body{padding:34px 44px 40px}
+.cv-magazine .s-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--th,#e8225a);margin:20px 0 10px;padding-bottom:5px;border-bottom:1px solid #eee}
+.cv-magazine .s-title:first-child{margin-top:0}
+.cv-magazine .summary-txt{font-size:13.5px;line-height:1.8;color:#555;text-align:justify}
+.cv-magazine .exp-item{margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid #f8f8f8}
+.cv-magazine .exp-item:last-child{border-bottom:none}
+.cv-magazine .exp-role{font-size:13.5px;font-weight:800;color:#111;margin-bottom:2px}
+.cv-magazine .exp-co{font-size:11px;color:var(--th,#e8225a);font-weight:700;margin-bottom:4px}
+.cv-magazine .exp-desc{font-size:12.5px;color:#666;line-height:1.7;text-align:justify}
+.cv-magazine .exp-point{margin-left:16px;line-height:1.7;font-size:12.5px;color:#666;text-align:justify}
+.cv-magazine .exp-point-num{font-weight:700;color:var(--th,#e8225a);margin-right:4px}
+.cv-magazine .skills-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cv-magazine .skill-badge{background:var(--th,#e8225a);color:#fff;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.cv-magazine .edu-item{margin-bottom:10px}
+.cv-magazine .edu-deg{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.cv-magazine .edu-school{font-size:12px;color:#666}
+.cv-magazine .edu-yr{font-size:11px;color:#bbb;font-style:italic;margin-top:1px} */
+.cv-infographic{font-family:var(--cv-font,'Poppins,sans-serif');display:grid;grid-template-columns:225px 1fr;width:794px;box-sizing:border-box;background:#fff}
+.cv-infographic .cv-side{background:var(--th,#0f3460);color:#fff;padding:38px 26px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.cv-infographic .cv-main{padding:38px 42px;background:#fff;box-sizing:border-box;overflow:hidden}
+.cv-infographic .cv-photo{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:0 auto 14px;overflow:hidden;flex-shrink:0}
+.cv-infographic .cv-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.cv-infographic .cv-name{font-size:14px;font-weight:800;text-align:center;line-height:1.2;margin-bottom:3px;word-break:break-word}
+.cv-infographic .cv-role{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;opacity:.72;text-align:center;font-weight:700;margin-bottom:18px}
+.cv-infographic .si-title{font-size:8px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;opacity:.6;border-top:1px solid rgba(255,255,255,.15);padding-top:11px;margin:11px 0 8px}
+.cv-infographic .si-title:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.cv-infographic .cv-contact-i{font-size:10px;margin-bottom:5px;opacity:.85;line-height:1.4;font-weight:500;display:flex;align-items:flex-start;gap:5px;word-break:break-word}
+.cv-infographic .cv-contact-i .ic{font-size:9px;flex-shrink:0;margin-top:2px}
+.cv-infographic .skill-bar-wrap{margin-bottom:8px}
+.cv-infographic .skill-bar-name{font-size:10px;font-weight:600;margin-bottom:3px;opacity:.9}
+.cv-infographic .skill-bar-track{height:3px;background:rgba(255,255,255,.15);border-radius:2px}
+.cv-infographic .skill-bar-fill{height:3px;background:rgba(255,255,255,.8);border-radius:2px}
+.cv-infographic .ms-title{font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--th,#0f3460);border-left:3px solid var(--th,#0f3460);padding-left:8px;margin:18px 0 11px}
+.cv-infographic .ms-title:first-child{margin-top:0}
+.cv-infographic .summary-txt{font-size:12.5px;line-height:1.8;color:#555;text-align:justify}
+.cv-infographic .exp-item{margin-bottom:14px}
+.cv-infographic .exp-role{font-size:12.5px;font-weight:800;color:#111;margin-bottom:2px}
+.cv-infographic .exp-co{font-size:10px;color:var(--th,#0f3460);font-weight:700;margin-bottom:3px}
+.cv-infographic .exp-desc{font-size:11.5px;color:#666;line-height:1.7;text-align:justify}
+.cv-infographic .exp-point{margin-left:12px;line-height:1.7;font-size:11.5px;color:#666;margin-bottom:3px;text-align:justify}
+.cv-infographic .exp-point-num{font-weight:800;color:var(--th,#0f3460);margin-right:4px}
+.cv-infographic .edu-item{margin-bottom:9px}
+.cv-infographic .edu-deg{font-size:11.5px;font-weight:800;margin-bottom:2px}
+.cv-infographic .edu-school{font-size:10px;color:rgba(255,255,255,.75)}
+.cv-infographic .edu-yr{font-size:9px;color:rgba(255,255,255,.45);margin-top:1px;font-style:italic}
+
+/* ═══════════════════════════════════════════════
+   DOWNLOAD MODAL
+═══════════════════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(17,24,39,0.45);z-index:1000;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:#ffffff;border:1px solid var(--border);
+  border-radius:16px;width:900px;max-width:96vw;height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15),0 4px 16px rgba(0,0,0,0.08);
+}
+.modal-head{
+  padding:16px 22px;
+  background:linear-gradient(135deg,#f8f9ff,var(--surface2));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{font-family:var(--font-head);font-size:17px;font-weight:700;color:var(--text)}
+.modal-head p{font-size:11px;color:var(--text3);margin-top:2px}
+.modal-close{background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:8px;font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--surface3);color:var(--text)}
+.modal-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);background:#ffffff}
+.modal-tab{padding:10px 20px;border:none;background:none;font-family:var(--font-ui);font-size:12px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all var(--transition)}
+.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.modal-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.modal-pane{display:none;flex:1;min-height:0;overflow-y:auto;padding:16px 20px 24px;box-sizing:border-box;flex-direction:column}
+.modal-pane.active{display:flex}
+.fs-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;flex-shrink:0;flex-wrap:wrap}
+.fs-bar-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);white-space:nowrap}
+.fs-range{flex:1;min-width:80px;accent-color:var(--accent);cursor:pointer}
+.fs-pct{font-size:12px;font-weight:700;color:var(--accent);min-width:34px;text-align:center}
+.fs-preset{padding:3px 8px;border:1.5px solid var(--border);border-radius:5px;background:#fff;font-size:10px;font-weight:700;color:var(--text3);cursor:pointer;font-family:var(--font-ui);transition:all var(--transition)}
+.fs-preset:hover{border-color:var(--accent);color:var(--accent)}
+.fs-preset.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.edit-outer{flex-shrink:0;overflow:visible;margin:0 auto;position:relative}
+.edit-wrap{width:794px;transform-origin:top left}
+.edit-wrap [contenteditable]{outline:none;cursor:text}
+.edit-wrap [contenteditable]:hover{background:rgba(79,110,247,0.04);border-radius:3px}
+.edit-wrap [contenteditable]:focus{background:rgba(79,110,247,0.08);border-radius:3px;box-shadow:0 0 0 2px var(--accent-glow)}
+.modal-foot{
+  padding:12px 22px;border-top:1px solid var(--border);
+  background:var(--surface);display:flex;align-items:center;
+  justify-content:space-between;gap:10px;flex-shrink:0;flex-wrap:wrap;
+}
+.modal-foot-left,.modal-foot-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Text modal */
+.txt-overlay{display:none;position:fixed;inset:0;background:rgba(17,24,39,0.45);z-index:1100;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.txt-overlay.open{display:flex}
+.txt-box{background:#fff;border:1px solid var(--border);border-radius:14px;width:620px;max-width:96vw;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.12)}
+.txt-head{padding:14px 18px;background:linear-gradient(135deg,#f8f9ff,var(--surface2));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.txt-head h3{font-size:14px;font-weight:700;color:var(--text)}
+.txt-body{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px}
+.txt-actions{display:flex;gap:7px;flex-wrap:wrap}
+textarea#txt-out{flex:1;min-height:280px;padding:12px;font-family:'Fira Code',monospace;font-size:11.5px;border:1px solid var(--border);border-radius:8px;resize:none;background:var(--surface);color:var(--text);line-height:1.6;outline:none}
+
+/* ═══════════════════════════════════════════════
+   TEMPLATE THUMB STYLES
+═══════════════════════════════════════════════ */
+.tt-classic{background:linear-gradient(135deg,#2c3e50,#3498db)}
+.tt-modern{background:linear-gradient(135deg,#1a1a2e,#e94560)}
+.tt-professional{background:linear-gradient(135deg,#134e5e,#71b280)}
+.tt-creative{background:linear-gradient(135deg,#f7971e,#ffd200)}
+.tt-executive{background:linear-gradient(135deg,#1f1c2c,#928dab)}
+.tt-minimal{background:linear-gradient(135deg,#333,#888)}
+.tt-tech{background:linear-gradient(135deg,#0f0c29,#302b63)}
+.tt-corporate{background:linear-gradient(135deg,#003366,#0077b6)}
+.tt-sidebar{background:linear-gradient(135deg,#7c3aed,#db2777)}
+.tt-bold{background:linear-gradient(135deg,#111,#b31217)}
+.tt-elegant{background:linear-gradient(135deg,#2d1b69,#e9d5ff)}
+.tt-academic{background:linear-gradient(135deg,#1b4332,#52b788)}
+.tt-magazine{background:linear-gradient(135deg,#e8225a,#ff6b9d)}
+.tt-infographic{background:linear-gradient(135deg,#0f3460,#16213e)}
+
+/* preview grid inner details */
+.tt-head{height:22px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0}
+.tt-nm{width:45%;height:5px;background:rgba(255,255,255,.85);border-radius:2px}
+.tt-rl{width:28%;height:3px;background:rgba(255,255,255,.5);border-radius:2px}
+.tt-body{flex:1;padding:4px 6px;background:rgba(255,255,255,.88);display:flex;flex-direction:column;gap:3px}
+.tt-line{height:3px;background:#ccc;border-radius:1px}
+.tt-short{width:58%}
+.tt-cols{display:flex;gap:3px;flex:1}
+.tt-sidebar-col{width:32%;background:rgba(0,0,0,.1);border-radius:2px}
+.tt-maincol{flex:1;display:flex;flex-direction:column;gap:3px;padding:2px 0}
+
+/* ═══════════════════════════════════════════════
+   HIDDEN MEASURE DIV
+═══════════════════════════════════════════════ */
+#cv-measure{position:absolute;left:-9999px;top:0;width:794px;visibility:hidden;pointer-events:none}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR COLORS (dark)
+═══════════════════════════════════════════════ */
+.mid-scroll::-webkit-scrollbar,.preview-canvas::-webkit-scrollbar,.modal-pane::-webkit-scrollbar{width:4px}
+.mid-scroll::-webkit-scrollbar-thumb,.preview-canvas::-webkit-scrollbar-thumb,.modal-pane::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* Subtle label divider */
+.divider-line{height:1px;background:var(--border);margin:16px 0}
+
+/* Chip (for "Applies to" notice) */
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:11px;color:var(--text3)}
+
+/* ═══════════════════════════════════════════════
+   MOBILE TOP TAB NAV — hidden by default
+═══════════════════════════════════════════════ */
+.mobile-bottomnav{
+  display:none;
+  width:100%;
+  height:50px;
+  background:linear-gradient(135deg,#0a1628 0%,#0d2147 60%,#112966 100%);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  z-index:150;
+  box-shadow:0 2px 8px rgba(0,0,0,0.18);
+  flex-shrink:0;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mobile-bottomnav::-webkit-scrollbar{display:none}
+.mobile-bottomnav-inner{
+  display:flex;align-items:center;
+  height:50px;
+  padding:0 4px;
+  min-width:max-content;
+}
+.mob-nav-btn{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;
+  gap:5px;
+  height:100%;
+  padding:0 14px;
+  border:none;background:transparent;
+  color:rgba(255,255,255,0.55);
+  font-family:var(--font-ui);cursor:pointer;
+  transition:all var(--transition);
+  -webkit-tap-highlight-color:transparent;
+  position:relative;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.mob-nav-btn .mob-icon{font-size:15px;line-height:1}
+.mob-nav-btn .mob-label{font-size:11px;font-weight:600;letter-spacing:.3px}
+.mob-nav-btn.active{color:#ffffff}
+.mob-nav-btn.active::after{
+  content:'';
+  position:absolute;bottom:0;left:12px;right:12px;
+  height:3px;
+  background:#4f8ef7;
+  border-radius:3px 3px 0 0;
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE RESPONSIVE — ≤768px
+═══════════════════════════════════════════════ */
+@media(max-width:768px){
+  :root{--nav-w:0px;--panel-w:100vw}
+
+  html,body{overflow:hidden;height:100%;-webkit-text-size-adjust:100%}
+
+  /* Fill full viewport */
+  .app-wrapper{
+    height:100vh;
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  /* ── Topnav: compact but keep navy ── */
+  .topnav{
+    height:52px;padding:0 12px 0 12px;
+    flex-shrink:0;
+  }
+  .topnav-brand-sub{font-size:9px}
+  .topnav-brand-name{font-size:15px}
+  .topnav-logo-box{width:34px;height:34px;font-size:13px;border-radius:8px}
+  .topnav-divider{display:none}
+  .topnav-pill{display:none}
+  .topnav-dl{padding:7px 14px;font-size:11px;gap:5px}
+  .topnav-dl svg{width:13px;height:13px}
+
+  /* ── App grid → single stacked block ── */
+  .app{
+    display:block;
+    flex:1;
+    min-height:0;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Sidenav hidden — replaced by bottom tab bar */
+  .sidenav{display:none !important}
+
+  /* ── Mid panel: full-width, slides in from left ── */
+  .mid-panel{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    z-index:10;
+    transform:translateX(0);
+    transition:transform .28s cubic-bezier(.4,0,.2,1);
+    will-change:transform;
+  }
+  .mid-panel.mob-hidden{transform:translateX(-100%)}
+
+  /* ── Preview panel: full-width, slides in from right ── */
+  .preview-panel{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    z-index:10;
+    transform:translateX(100%);
+    transition:transform .28s cubic-bezier(.4,0,.2,1);
+    will-change:transform;
+  }
+  .preview-panel.mob-visible{transform:translateX(0)}
+
+  /* ── Top tab nav ── */
+  .mobile-bottomnav{display:block;flex-shrink:0}
+  .mob-nav-btn{touch-action:manipulation}
+
+  /* ── Mid header ── */
+  .mid-header{padding:14px 16px 0}
+  .mid-header h2{font-size:16px}
+  .mid-scroll{padding:0 16px 16px;-webkit-overflow-scrolling:touch}
+
+  /* ── Preview tweaks ── */
+  .preview-topbar{padding:8px 12px}
+  .preview-tab{padding:5px 10px;font-size:11px}
+  .preview-canvas{
+    padding:16px 10px 20px;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  /* ── Template grid: 3 cols, smaller thumbs ── */
+  .tmpl-grid{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .tmpl-thumb{height:54px}
+  .tmpl-name{font-size:8.5px;padding:3px 2px;letter-spacing:.3px}
+
+  /* ── Font grid: 2 cols ── */
+  .font-grid{grid-template-columns:1fr 1fr}
+
+  /* ── Cover letter template grid ── */
+  .cl-tmpl-grid{grid-template-columns:repeat(3,1fr)}
+
+  /* ── Form row2: keep 2 cols ── */
+  .row2{grid-template-columns:1fr 1fr}
+
+  /* ── Section labels ── */
+  .section-label{font-size:10px;padding:12px 0 8px}
+
+  /* ── Entry cards ── */
+  .entry-card{padding:10px}
+
+  /* ── Photo zone ── */
+  .photo-zone{padding:10px}
+  .photo-circle{width:50px;height:50px;font-size:18px}
+
+  /* ── Hex row: stack on small screens ── */
+  .hex-row{gap:5px;padding:7px 8px}
+  .hex-row input[type=text]{font-size:11px}
+  .hex-apply{padding:4px 8px;font-size:10px}
+
+  /* ── Color swatches: slightly bigger touch targets ── */
+  .swatch{width:30px;height:30px}
+
+  /* ── ATS box ── */
+  .ats-box{padding:10px}
+
+  /* ── Modals: full screen ── */
+  .modal-box{
+    width:100vw;max-width:100vw;
+    height:100dvh;height:100vh;
+    border-radius:0;
+  }
+  .txt-box{
+    width:100vw;max-width:100vw;
+    max-height:100dvh;max-height:100vh;
+    border-radius:0;
+  }
+  .modal-head{padding:12px 16px}
+  .modal-foot{padding:10px 16px;gap:6px;flex-wrap:wrap}
+  .modal-foot-left,.modal-foot-right{gap:6px}
+
+  /* ── Buttons in modal: full-width on very small ── */
+  .btn-sm{padding:6px 12px;font-size:11px}
+
+  /* ── Toggle rows: touch-friendly ── */
+  .toggle-row{padding:11px 12px}
+
+  /* ── CL para drag items ── */
+  .cl-para-item{padding:10px}
+}
+
+/* ── Very small phones (≤360px) ── */
+@media(max-width:360px){
+  .topnav-brand-name{font-size:13px}
+  .topnav-logo-box{width:30px;height:30px;font-size:12px}
+  .mob-nav-btn{padding:0 10px}
+  .mob-nav-btn .mob-label{font-size:10px}
+  .mob-nav-btn .mob-icon{font-size:14px}
+}
+
+/* ═══════════════════════════════════════════════
+   HOMEPAGE / LANDING PAGE
+═══════════════════════════════════════════════ */
+#homepage{
+  position:fixed;inset:0;z-index:9999;
+  background:#04081a;
+  display:flex;flex-direction:column;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+
+/* ── Grid lines background ── */
+#homepage .hp-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(79,142,247,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,142,247,0.06) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+/* ── Glow orbs ── */
+#homepage .hp-orb1{
+  position:fixed;top:-15%;left:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,142,247,0.18) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+  animation:orbDrift 12s ease-in-out infinite;
+}
+#homepage .hp-orb2{
+  position:fixed;bottom:-20%;right:-10%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,0.15) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+  animation:orbDrift 15s ease-in-out infinite reverse;
+}
+#homepage .hp-orb3{
+  position:fixed;top:40%;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,0.08) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+  animation:orbDrift 10s ease-in-out infinite 2s;
+}
+@keyframes orbDrift{
+  0%,100%{transform:translateY(0) scale(1)}
+  33%{transform:translateY(-40px) scale(1.05)}
+  66%{transform:translateY(20px) scale(0.97)}
+}
+
+/* ── Navbar ── */
+.hp-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 52px;flex-shrink:0;position:relative;z-index:10;
+}
+.hp-nav-logo{display:flex;align-items:center;gap:11px}
+.hp-nav-logobox{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,#4f8ef7,#818cf8);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cal Sans','Inter',sans-serif;font-weight:800;font-size:15px;color:#fff;
+  box-shadow:0 0 24px rgba(79,142,247,0.5),0 0 0 1px rgba(79,142,247,0.3);
+}
+.hp-nav-name{font-family:'Cal Sans','Inter',sans-serif;font-size:19px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.hp-nav-sub{font-size:10px;color:rgba(255,255,255,0.38);letter-spacing:.6px;margin-top:1px}
+.hp-nav-right{display:flex;align-items:center;gap:10px}
+.hp-nav-cta{
+  background:linear-gradient(135deg,#4f8ef7,#6366f1);
+  color:#fff;border:none;border-radius:22px;
+  padding:10px 24px;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;
+  box-shadow:0 0 20px rgba(79,142,247,0.35);
+  -webkit-tap-highlight-color:transparent;
+  white-space:nowrap;
+}
+.hp-nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 28px rgba(79,142,247,0.5)}
+
+/* ── Hero ── */
+.hp-hero{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  padding:20px 24px 0;position:relative;z-index:5;
+}
+.hp-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,rgba(79,142,247,0.15),rgba(139,92,246,0.12));
+  border:1px solid rgba(79,142,247,0.25);
+  border-radius:30px;padding:6px 16px;
+  font-size:11.5px;font-weight:600;color:#93c5fd;letter-spacing:.6px;
+  margin-bottom:32px;
+  animation:fadeSlideDown .7s ease both;
+}
+.hp-eyebrow-dot{
+  width:7px;height:7px;background:#4f8ef7;border-radius:50%;
+  box-shadow:0 0 8px #4f8ef7;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+
+.hp-title{
+  font-family:'Cal Sans','Inter',sans-serif;
+  font-size:clamp(40px,7vw,82px);
+  font-weight:800;line-height:1.02;
+  color:#fff;margin-bottom:6px;
+  letter-spacing:-2px;
+  animation:fadeSlideDown .7s ease .1s both;
+}
+.hp-title-line2{
+  display:block;
+  background:linear-gradient(135deg,#60a5fa,#a78bfa,#f472b6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(96,165,250,0.4));
+}
+.hp-subtitle{
+  font-size:clamp(15px,2.2vw,19px);
+  color:rgba(255,255,255,0.52);
+  max-width:540px;line-height:1.75;
+  margin-bottom:44px;
+  font-family:'Inter',sans-serif;
+  animation:fadeSlideDown .7s ease .2s both;
+}
+@keyframes fadeSlideDown{
+  from{opacity:0;transform:translateY(-18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── CTA Buttons ── */
+.hp-btns{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:64px;
+  animation:fadeSlideUp .7s ease .3s both;
+}
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hp-btn-primary{
+  background:linear-gradient(135deg,#4f8ef7 0%,#6366f1 100%);
+  color:#fff;border:none;border-radius:30px;
+  padding:17px 38px;font-size:16px;font-weight:700;
+  cursor:pointer;transition:all .22s;
+  box-shadow:0 4px 30px rgba(79,142,247,0.45),0 0 0 1px rgba(79,142,247,0.2);
+  font-family:'Inter',sans-serif;
+  display:inline-flex;align-items:center;gap:9px;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+}
+.hp-btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  border-radius:30px;
+}
+.hp-btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(79,142,247,0.6)}
+.hp-btn-primary:active{transform:translateY(-1px)}
+.hp-btn-ghost{
+  background:transparent;
+  color:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:30px;padding:17px 34px;
+  font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .22s;
+  font-family:'Inter',sans-serif;
+  backdrop-filter:blur(8px);
+  -webkit-tap-highlight-color:transparent;
+}
+.hp-btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.3);color:#fff}
+
+/* ── Feature cards strip ── */
+.hp-cards{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  margin-bottom:64px;
+  animation:fadeSlideUp .7s ease .45s both;
+}
+.hp-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:18px;padding:18px 22px;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  min-width:150px;max-width:200px;flex:1;
+  transition:all .2s;
+  backdrop-filter:blur(10px);
+}
+.hp-card:hover{
+  background:rgba(255,255,255,0.07);
+  border-color:rgba(79,142,247,0.35);
+  transform:translateY(-4px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+.hp-card-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.hp-card-icon.blue{background:rgba(79,142,247,0.2)}
+.hp-card-icon.purple{background:rgba(139,92,246,0.2)}
+.hp-card-icon.pink{background:rgba(244,114,182,0.2)}
+.hp-card-icon.green{background:rgba(52,211,153,0.2)}
+.hp-card-icon.orange{background:rgba(251,146,60,0.2)}
+.hp-card-icon.cyan{background:rgba(34,211,238,0.2)}
+.hp-card-title{font-size:13px;font-weight:700;color:#fff;font-family:'Inter',sans-serif}
+.hp-card-desc{font-size:11px;color:rgba(255,255,255,0.45);font-family:'Inter',sans-serif;line-height:1.5}
+
+/* ── Stats ── */
+.hp-stats{
+  display:flex;gap:0;margin-bottom:56px;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:20px;overflow:hidden;
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(10px);
+  animation:fadeSlideUp .7s ease .55s both;
+}
+.hp-stat{
+  flex:1;text-align:center;padding:22px 20px;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.hp-stat:last-child{border-right:none}
+.hp-stat-num{
+  font-family:'Cal Sans','Inter',sans-serif;font-size:30px;font-weight:800;
+  background:linear-gradient(135deg,#fff,rgba(255,255,255,0.7));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1;
+}
+.hp-stat-num em{color:#60a5fa;-webkit-text-fill-color:#60a5fa;font-style:normal}
+.hp-stat-label{font-size:10px;color:rgba(255,255,255,0.38);margin-top:5px;letter-spacing:.8px;text-transform:uppercase;font-family:'Inter',sans-serif}
+
+/* ── Footer ── */
+.hp-footer{
+  text-align:center;padding:24px 24px 36px;
+  font-size:12px;color:rgba(255,255,255,0.25);
+  position:relative;z-index:5;font-family:'Inter',sans-serif;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.hp-footer a{color:rgba(255,255,255,0.45);text-decoration:none;transition:color .2s}
+.hp-footer a:hover{color:#fff}
+
+/* ── App hidden on homepage ── */
+body.on-homepage .app-wrapper{display:none !important}
+.app-wrapper.visible{animation:slideUp .4s ease forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+#homepage.exiting{animation:fadeOut .32s ease forwards;pointer-events:none}
+@keyframes fadeOut{to{opacity:0;transform:scale(0.98)}}
+
+/* ── Mobile ── */
+@media(max-width:640px){
+  .hp-nav{padding:16px 20px}
+  .hp-title{letter-spacing:-1px}
+  .hp-btns{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+  .hp-btn-primary,.hp-btn-ghost{justify-content:center}
+  .hp-cards{gap:10px}
+  .hp-card{min-width:calc(50% - 5px);max-width:none;flex:none}
+  .hp-stats{flex-wrap:wrap;border-radius:16px}
+  .hp-stat{min-width:50%;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .hp-stat:nth-child(odd){border-right:1px solid rgba(255,255,255,0.08)}
+  .hp-stat:last-child,.hp-stat:nth-last-child(2):nth-child(odd){border-bottom:none}
+  .hp-stat-num{font-size:24px}
+}
+</style>
+</head>
+<body class="on-homepage">
+
+<!-- ═══════════════════ HOMEPAGE ═══════════════════ -->
+<div id="homepage">
+
+  <!-- Background layers -->
+  <div class="hp-grid"></div>
+  <div class="hp-orb1"></div>
+  <div class="hp-orb2"></div>
+  <div class="hp-orb3"></div>
+
+  <!-- Navbar -->
+  <nav class="hp-nav">
+    <div class="hp-nav-logo">
+      <div class="hp-nav-logobox">Dr</div>
+      <div>
+        <div class="hp-nav-name">Draftly</div>
+        <div class="hp-nav-sub">by AduseiMedia</div>
+      </div>
+    </div>
+    <div class="hp-nav-right">
+      <button class="hp-nav-cta" onclick="startApp()">
+        Get Started
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:4px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hp-hero">
+
+    <div class="hp-eyebrow">
+      <span class="hp-eyebrow-dot"></span>
+      100% Free &nbsp;·&nbsp; No sign-up &nbsp;·&nbsp; Instant PDF
+    </div>
+
+    <h1 class="hp-title">
+      Your next job starts<br>
+      <span class="hp-title-line2">with a great CV</span>
+    </h1>
+
+    <p class="hp-subtitle">
+      Build a stunning, professional CV in minutes — 14 templates, AI summaries, cover letters, ATS scoring, and one-click PDF export.
+    </p>
+
+    <div class="hp-btns">
+      <button class="hp-btn-primary" onclick="startApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Build My CV — Free
+      </button>
+      <button class="hp-btn-ghost" onclick="startApp()">
+        Explore Templates →
+      </button>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="hp-cards">
+      <div class="hp-card">
+        <div class="hp-card-icon blue">📄</div>
+        <div class="hp-card-title">14 Templates</div>
+        <div class="hp-card-desc">Classic to modern, for every industry</div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-icon purple">✨</div>
+        <div class="hp-card-title">AI Summaries</div>
+        <div class="hp-card-desc">Auto-generated from your job title</div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-icon pink">✉️</div>
+        <div class="hp-card-title">Cover Letters</div>
+        <div class="hp-card-desc">Tailored letter in seconds</div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-icon green">⬇️</div>
+        <div class="hp-card-title">PDF & Word</div>
+        <div class="hp-card-desc">One-click export, no watermarks</div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-icon orange">🎯</div>
+        <div class="hp-card-title">ATS Score</div>
+        <div class="hp-card-desc">Beat resume screening bots</div>
+      </div>
+      <div class="hp-card">
+        <div class="hp-card-icon cyan">🎨</div>
+        <div class="hp-card-title">Full Customise</div>
+        <div class="hp-card-desc">Colors, fonts, sections & more</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="hp-stats">
+      <div class="hp-stat">
+        <div class="hp-stat-num">14<em>+</em></div>
+        <div class="hp-stat-label">Templates</div>
+      </div>
+      <div class="hp-stat">
+        <div class="hp-stat-num">100<em>%</em></div>
+        <div class="hp-stat-label">Free forever</div>
+      </div>
+      <div class="hp-stat">
+        <div class="hp-stat-num">0</div>
+        <div class="hp-stat-label">Sign-up needed</div>
+      </div>
+      <div class="hp-stat">
+        <div class="hp-stat-num">1<em>-click</em></div>
+        <div class="hp-stat-label">PDF export</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="hp-footer">
+    
+    <a href="https://aduseimedia.codes" target="_blank">AduseiMedia 2026</a>
+    &nbsp;·&nbsp;
+    
+  </footer>
+
+</div>
+
+<div class="app-wrapper">
+
+<!-- ═══════════════════ TOP NAVBAR ═══════════════════ -->
+<nav class="topnav">
+  <div class="topnav-left">
+    <div class="topnav-logo-box">Dr</div>
+    <div class="topnav-brand">
+      <span class="topnav-brand-name">Draftly</span>
+      <span class="topnav-brand-sub">by AduseiMedia</span>
+    </div>
+  </div>
+  <div class="topnav-right">
+    <button class="topnav-pill" onclick="openTxtModal()" title="Export plain text">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Plain Text
+    </button>
+    <div class="topnav-divider"></div>
+    <button class="topnav-pill" onclick="toggleDarkPref()" title="Toggle theme" id="themeBtn">
+      <span id="themeIcon">🌙</span>
+      <span id="themeLabel">Dark</span>
+    </button>
+    <button class="topnav-pill" onclick="clearAll()" title="Reset all data">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      Reset
+    </button>
+    <div class="topnav-divider"></div>
+    <button class="topnav-dl" onclick="openModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MOBILE TOP TAB NAV ═══════════════════ -->
+<nav class="mobile-bottomnav">
+  <div class="mobile-bottomnav-inner">
+    <button class="mob-nav-btn active" id="mob-personal" onclick="mobNav('personal',this)">
+      <span class="mob-icon">👤</span><span class="mob-label">Me</span>
+    </button>
+    <button class="mob-nav-btn" id="mob-education" onclick="mobNav('education',this)">
+      <span class="mob-icon">🎓</span><span class="mob-label">Edu</span>
+    </button>
+    <button class="mob-nav-btn" id="mob-experience" onclick="mobNav('experience',this)">
+      <span class="mob-icon">💼</span><span class="mob-label">Work</span>
+    </button>
+    <button class="mob-nav-btn" id="mob-extras" onclick="mobNav('extras',this)">
+      <span class="mob-icon">🎯</span><span class="mob-label">Extra</span>
+    </button>
+    <button class="mob-nav-btn" id="mob-design" onclick="mobNav('design',this)">
+      <span class="mob-icon">🎨</span><span class="mob-label">Style</span>
+    </button>
+    <button class="mob-nav-btn" id="mob-preview" onclick="mobNav('preview',this)">
+      <span class="mob-icon">👁️</span><span class="mob-label">Preview</span>
+    </button>
+  </div>
+</nav>
+
+<div class="app">
+
+<!-- ═══════════════════ LEFT NAV ═══════════════════ -->
+<nav class="sidenav">
+  <div class="nav-group">
+    <button class="nav-btn active" id="nbtn-personal" onclick="switchNav('personal',this)" title="Personal Info">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Me</span>
+    </button>
+    <button class="nav-btn" id="nbtn-education" onclick="switchNav('education',this)" title="Education">
+      <span class="nav-icon">🎓</span>
+      <span class="nav-label">Edu</span>
+    </button>
+    <button class="nav-btn" id="nbtn-experience" onclick="switchNav('experience',this)" title="Experience">
+      <span class="nav-icon">💼</span>
+      <span class="nav-label">Work</span>
+    </button>
+    <button class="nav-btn" id="nbtn-extras" onclick="switchNav('extras',this)" title="Hobbies & References">
+      <span class="nav-icon">🎯</span>
+      <span class="nav-label">Extra</span>
+    </button>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-group">
+    <button class="nav-btn" id="nbtn-cover" onclick="switchNav('cover',this)" title="Cover Letter">
+      <span class="nav-icon">✉️</span>
+      <span class="nav-label">Cover</span>
+    </button>
+    <button class="nav-btn" id="nbtn-design" onclick="switchNav('design',this)" title="Design & Style">
+      <span class="nav-icon">🎨</span>
+      <span class="nav-label">Style</span>
+    </button>
+  </div>
+  <div class="nav-bottom">
+    <div class="nav-sep"></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MIDDLE PANEL ═══════════════════ -->
+<div class="mid-panel">
+
+  <!-- Single unified header, updated by switchNav() -->
+  <div class="mid-header">
+    <h2 id="mid-h2">Personal Info</h2>
+    <p id="mid-hp">Your contact details &amp; profile summary</p>
+  </div>
+
+  <!-- Single scroll area containing all tab sections -->
+  <div class="mid-scroll">
+    <div class="tab-section active" id="ts-personal">
+      <!-- Photo -->
+      <div class="photo-zone" onclick="document.getElementById('photoInput').click()" id="photoZone">
+        <div class="photo-circle" id="photoCircle">
+          <span id="photoEmoji">📷</span>
+          <img id="photoImg" alt="Profile photo">
+        </div>
+        <div class="photo-info">
+          <strong>Profile Photo</strong>
+          <span>Click to upload · JPG, PNG, WEBP</span>
+          <div class="photo-btns" onclick="event.stopPropagation()">
+            <button class="btn btn-ghost btn-xs" onclick="document.getElementById('photoInput').click()">Upload</button>
+            <button class="btn btn-danger-ghost btn-xs" onclick="removePhoto()">Remove</button>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+      </div>
+      <div class="field"><label>Full Name</label><input type="text" id="fullName" placeholder="Adusei Kenneth" oninput="updatePreview()"></div>
+      <div class="field"><label>Email</label><input type="email" id="email" placeholder="aduseimedia@gmail.com" oninput="updatePreview()"></div>
+      <div class="row2">
+        <div class="field"><label>Phone 1</label><input type="text" id="phone1" placeholder="+233 554 266 661" oninput="updatePreview()"></div>
+        <div class="field"><label>Phone 2</label><input type="text" id="phone2" placeholder="+233 578 224 669" oninput="updatePreview()"></div>
+      </div>
+      <div class="field"><label>Postal Address <small style="opacity:.5;text-transform:none;letter-spacing:0">(optional)</small></label><input type="text" id="postalAddress" placeholder="P.O. Box 123, Accra" oninput="updatePreview()"></div>
+      <div class="field"><label>City, Country</label><input type="text" id="location" placeholder="Accra, Ghana" oninput="updatePreview()"></div>
+      <div class="divider-line"></div>
+      <div class="field"><label>Industry / Field</label>
+        <select id="industrySelect" onchange="applyIndustry()">
+          <option value="">— Pick your field —</option>
+          <optgroup label="Technology"><option>Software Engineer</option><option>Web Developer</option><option>UI/UX Designer</option><option>Data Scientist</option><option>Cybersecurity Analyst</option></optgroup>
+          <optgroup label="Healthcare"><option>Medical Doctor</option><option>Nurse</option><option>Pharmacist</option><option>Dentist</option><option>Clinical Psychologist</option></optgroup>
+          <optgroup label="Finance"><option>Economist</option><option>Financial Analyst</option><option>Accountant</option><option>Investment Banker</option><option>Auditor</option></optgroup>
+          <optgroup label="Creative &amp; Arts"><option>Photographer</option><option>Graphic Designer</option><option>Video Editor</option><option>Art Director</option><option>Content Creator</option></optgroup>
+          <optgroup label="Food &amp; Hospitality"><option>Chef</option><option>Pastry Chef</option><option>Restaurant Manager</option><option>Nutritionist</option><option>Hotel Manager</option></optgroup>
+          <optgroup label="Education"><option>Teacher</option><option>Professor</option><option>Academic Researcher</option><option>School Administrator</option></optgroup>
+          <optgroup label="Business"><option>Business Analyst</option><option>Project Manager</option><option>Marketing Manager</option><option>HR Manager</option><option>Operations Manager</option></optgroup>
+          <optgroup label="Engineering"><option>Civil Engineer</option><option>Mechanical Engineer</option><option>Electrical Engineer</option><option>Chemical Engineer</option></optgroup>
+          <optgroup label="Legal"><option>Lawyer</option><option>Legal Counsel</option><option>Compliance Officer</option></optgroup>
+        </select>
+      </div>
+      <div class="field"><label>Job Title / Profession</label><input type="text" id="jobTitle" placeholder="e.g. Software Engineer" oninput="autoSummary();updatePreview()"></div>
+      <div class="field"><label>Experience Level</label>
+        <select id="expLevel" onchange="autoSummary();updatePreview()">
+          <option value="">Select level…</option>
+          <option value="student">Student / Graduate</option>
+          <option value="entry">Entry-level (0–2 yrs)</option>
+          <option value="mid">Mid-level (3–5 yrs)</option>
+          <option value="senior">Senior (6+ yrs)</option>
+        </select>
+      </div>
+      <div class="field"><label>Skills <small style="opacity:.5;text-transform:none;letter-spacing:0">(comma-separated)</small></label><input type="text" id="skills" placeholder="HTML, CSS, JavaScript, React" oninput="autoSummary();updatePreview()"></div>
+      <div class="field">
+        <label>Profile Summary <small style="opacity:.5;text-transform:none;letter-spacing:0">(auto-generated)</small></label>
+        <textarea id="profileSummary" rows="4" placeholder="Auto-generates when you fill Job Title + Skills + Level…" oninput="summaryLocked=true;updatePreview()"></textarea>
+        <button class="btn btn-ghost btn-xs" style="margin-top:6px" onclick="regen()">↺ Regenerate</button>
+      </div>
+      <!-- Dev card -->
+      <div class="dev-card">
+        <div class="dev-card-header">
+          <div class="dev-avatar">💻</div>
+          <div><div class="dev-name">AduseiMedia</div><div class="dev-title">Developer</div></div>
+        </div>
+        <div class="dev-links">
+          <a href="mailto:aduseimedia@gmail.com" class="dev-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>aduseimedia@gmail.com</a>
+          <a href="tel:+233554266661" class="dev-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 014.69 13a19.79 19.79 0 01-3.07-8.67A2 2 0 013.61 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 9.91a16 16 0 006.29 6.29l.91-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+233 554 266 661</a>
+          <a href="https://aduseimedia.codes" target="_blank" class="dev-link"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>aduseimedia.codes</a>
+        </div>
+      </div>
+    </div>
+    <!-- EDU -->
+    <div class="tab-section" id="ts-education">
+      <div class="section-label">Education <button class="add-btn" onclick="addEdu()">+ Add</button></div>
+      <div id="edu-list"></div>
+    </div>
+    <!-- EXP -->
+    <div class="tab-section" id="ts-experience">
+      <div class="section-label">Work Experience <button class="add-btn" onclick="addExp()">+ Add</button></div>
+      <div id="exp-list"></div>
+    </div>
+    <!-- EXTRAS -->
+    <div class="tab-section" id="ts-extras">
+      <div class="section-label">Hobbies &amp; Interests</div>
+      <div class="field"><label>List hobbies <small style="opacity:.5;text-transform:none;letter-spacing:0">(one per line or comma separated)</small></label><textarea id="hobbies" rows="5" placeholder="Photography&#10;Reading sci-fi novels&#10;Football&#10;Graphic design" oninput="updatePreview()"></textarea></div>
+      <div class="section-label" style="margin-top:8px">References <button class="add-btn" onclick="addRef()">+ Add</button></div>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:10px">Enable "Show References" in the Design tab to display on CV.</p>
+      <div id="ref-list"></div>
+    </div>
+    <!-- COVER -->
+    <div class="tab-section" id="ts-cover">
+      <!-- ATS -->
+      <div class="ats-box">
+        <div class="ats-top"><span class="ats-label">📊 ATS Score</span><div class="ats-ring poor" id="atsRing">0</div></div>
+        <div class="ats-items" id="atsItems"></div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;font-size:11px" onclick="switchNav('personal',document.getElementById('nbtn-personal'))">✏️ Improve CV</button>
+      </div>
+      <!-- Para order -->
+      <div class="section-label">Paragraph Order <span style="font-size:10px;font-weight:400;color:var(--text3);text-transform:none">drag to reorder</span></div>
+      <div class="cl-para-list" id="clParaList">
+        <div class="cl-para-item" draggable="true" data-para="intro"><span class="drag-handle">⠿</span><span>Opening — Who you are &amp; why you're applying</span><span class="cl-para-num">P1</span></div>
+        <div class="cl-para-item" draggable="true" data-para="body"><span class="drag-handle">⠿</span><span>Body — Experience, skills &amp; achievement</span><span class="cl-para-num">P2</span></div>
+        <div class="cl-para-item" draggable="true" data-para="close"><span class="drag-handle">⠿</span><span>Closing — Call to action &amp; sign-off</span><span class="cl-para-num">P3</span></div>
+      </div>
+      <!-- CL details -->
+      <div class="section-label">Cover Letter Details</div>
+      <div class="field"><label>Job Title Applying For</label><input type="text" id="clJobTitle" placeholder="Senior Software Engineer" oninput="updatePreview()"></div>
+      <div class="field"><label>Company Name</label><input type="text" id="clCompany" placeholder="Adusei Media" oninput="updatePreview()"></div>
+      <div class="field"><label>Key Skills to Highlight</label><input type="text" id="clSkills" placeholder="HTML, CSS, JavaScript" oninput="updatePreview()"></div>
+      <div class="field"><label>Achievement / Strength <small style="opacity:.5;text-transform:none;letter-spacing:0">(optional)</small></label><textarea id="clAchievement" rows="2" placeholder="e.g. Led a team of 8 developers…" oninput="updatePreview()"></textarea></div>
+      <div class="section-label">Addressing the Letter</div>
+      <div class="field"><label>Address To</label>
+        <select id="clAddrType" onchange="toggleAddrPerson()">
+          <option value="hrm">Human Resource Manager (General)</option>
+          <option value="person">Specific Person</option>
+        </select>
+      </div>
+      <div id="clPersonFields" style="display:none">
+        <div class="row2"><div class="field"><label>First Name</label><input type="text" id="clFirst" placeholder="John" oninput="updatePreview()"></div><div class="field"><label>Last Name</label><input type="text" id="clLast" placeholder="Doe" oninput="updatePreview()"></div></div>
+        <div class="field"><label>Their Title / Role</label><input type="text" id="clPersonTitle" placeholder="Head of Talent" oninput="updatePreview()"></div>
+        <div class="field"><label>Postal Address <small style="opacity:.5;text-transform:none;letter-spacing:0">(optional)</small></label><textarea id="clPostal" rows="2" placeholder="P.O. Box 1234" oninput="updatePreview()"></textarea></div>
+        <div class="field"><label>Recipient City / Location <small style="opacity:.5;text-transform:none;letter-spacing:0">(optional)</small></label><input type="text" id="clRecipientLoc" placeholder="Accra, Ghana" oninput="updatePreview()"></div>
+      </div>
+    </div>
+    <!-- DESIGN -->
+    <div class="tab-section" id="ts-design">
+      <div class="section-label">CV Template</div>
+      <div class="tmpl-grid" id="tmplGrid">
+        <div class="tmpl-card active" onclick="selTmpl('classic',this)"><div class="tmpl-thumb tt-classic"><div class="tt-head"><div class="tt-nm"></div><div class="tt-rl"></div></div><div class="tt-body"><div class="tt-line"></div><div class="tt-line tt-short"></div><div class="tt-line"></div></div></div><div class="tmpl-name">Classic</div></div>
+        <div class="tmpl-card" onclick="selTmpl('modern',this)"><div class="tmpl-thumb tt-modern"><div class="tt-cols" style="height:100%"><div class="tt-sidebar-col"></div><div class="tt-maincol" style="padding:4px"><div class="tt-line"></div><div class="tt-line tt-short"></div></div></div></div><div class="tmpl-name">Modern</div></div>
+        <div class="tmpl-card" onclick="selTmpl('professional',this)"><div class="tmpl-thumb tt-professional"><div class="tt-head"><div class="tt-nm"></div><div class="tt-rl"></div></div><div class="tt-body"><div class="tt-cols"><div class="tt-maincol"><div class="tt-line"></div><div class="tt-line tt-short"></div></div><div class="tt-sidebar-col"></div></div></div></div><div class="tmpl-name">Professional</div></div>
+        <div class="tmpl-card" onclick="selTmpl('creative',this)"><div class="tmpl-thumb tt-creative"><div class="tt-head"><div class="tt-nm"></div><div class="tt-rl"></div></div><div class="tt-body"><div class="tt-line"></div><div class="tt-line tt-short"></div><div class="tt-line"></div></div></div><div class="tmpl-name">Creative</div></div>
+        <div class="tmpl-card" onclick="selTmpl('executive',this)"><div class="tmpl-thumb tt-executive"><div class="tt-head" style="justify-content:center"><div class="tt-nm" style="width:40%"></div></div><div class="tt-body"><div class="tt-line"></div><div class="tt-line tt-short"></div></div></div><div class="tmpl-name">Executive</div></div>
+        <div class="tmpl-card" onclick="selTmpl('minimal',this)"><div class="tmpl-thumb tt-minimal"><div class="tt-body" style="padding:6px;background:#fff;border-left:4px solid #111"><div class="tt-line" style="background:#111;width:45%;height:5px"></div><div class="tt-line tt-short" style="background:#999"></div><div class="tt-line" style="background:#ddd"></div></div></div><div class="tmpl-name">Minimal</div></div>
+        <div class="tmpl-card" onclick="selTmpl('tech',this)"><div class="tmpl-thumb tt-tech"><div class="tt-head"><div class="tt-nm" style="background:#58a6ff55"></div></div><div class="tt-body" style="background:rgba(1,4,9,.9)"><div class="tt-line" style="background:#7ee78755"></div><div class="tt-line tt-short" style="background:#30363d"></div></div></div><div class="tmpl-name">Tech</div></div>
+        <div class="tmpl-card" onclick="selTmpl('corporate',this)"><div class="tmpl-thumb tt-corporate"><div class="tt-head" style="justify-content:space-between"><div class="tt-nm"></div><div class="tt-rl" style="width:18%"></div></div><div class="tt-body"><div class="tt-line"></div><div class="tt-line tt-short"></div></div></div><div class="tmpl-name">Corporate</div></div>
+        <div class="tmpl-card" onclick="selTmpl('sidebar',this)"><div class="tmpl-thumb tt-sidebar"><div class="tt-cols" style="height:100%"><div class="tt-sidebar-col" style="width:30%"></div><div class="tt-maincol" style="padding:4px"><div class="tt-line"></div><div class="tt-line tt-short"></div></div></div></div><div class="tmpl-name">Sidebar</div></div>
+        <div class="tmpl-card" onclick="selTmpl('bold',this)"><div class="tmpl-thumb tt-bold"><div class="tt-head"><div class="tt-nm" style="width:55%;height:6px"></div></div><div class="tt-body" style="background:rgba(10,10,10,.95)"><div class="tt-line" style="background:#b3121755"></div><div class="tt-line tt-short" style="background:#444"></div></div></div><div class="tmpl-name">Bold</div></div>
+        <div class="tmpl-card" onclick="selTmpl('elegant',this)"><div class="tmpl-thumb tt-elegant"><div class="tt-body" style="padding:6px;background:#fff"><div class="tt-line" style="background:#1a1a2e;width:50%;height:5px"></div><div style="width:28px;height:2px;background:#2d1b69;margin:3px 0"></div><div class="tt-line tt-short" style="background:#ccc"></div><div class="tt-line" style="background:#eee"></div></div></div><div class="tmpl-name">Elegant</div></div>
+        <div class="tmpl-card" onclick="selTmpl('academic',this)"><div class="tmpl-thumb tt-academic"><div class="tt-body" style="padding:6px;background:#fff;border-top:3px solid #1b4332;text-align:center"><div class="tt-line" style="background:#1a2e1a;width:50%;margin:0 auto;height:4px"></div><div class="tt-line tt-short" style="background:#ddd;margin:3px auto;width:35%"></div><div class="tt-line" style="background:#eee"></div></div></div><div class="tmpl-name">Academic</div></div>
+        <div class="tmpl-card" onclick="selTmpl('magazine',this)"><div class="tmpl-thumb tt-magazine"><div class="tt-cols" style="height:100%"><div style="width:58%;background:#e8225a;padding:4px 5px"><div class="tt-nm" style="width:80%;height:5px;background:rgba(255,255,255,.8)"></div><div class="tt-rl" style="background:rgba(255,255,255,.4);width:55%;margin-top:3px"></div></div><div style="flex:1;background:#fff;padding:4px"><div class="tt-line" style="background:#ddd"></div><div class="tt-line tt-short" style="background:#eee;margin-top:3px"></div></div></div></div><div class="tmpl-name">Magazine</div></div>
+        <div class="tmpl-card" onclick="selTmpl('infographic',this)"><div class="tmpl-thumb tt-infographic"><div class="tt-cols" style="height:100%"><div style="width:36%;background:#0f3460;padding:4px 4px"><div style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.2);margin:2px auto 4px"></div><div class="tt-line" style="background:rgba(255,255,255,.5);margin-bottom:3px"></div><div class="tt-line tt-short" style="background:rgba(255,255,255,.3)"></div></div><div style="flex:1;background:#fff;padding:4px"><div class="tt-line" style="background:#0f346033"></div><div class="tt-line" style="background:#ddd;margin-top:3px"></div><div class="tt-line tt-short" style="background:#eee;margin-top:3px"></div></div></div></div><div class="tmpl-name">Infographic</div></div>
+      </div>
+      <div class="section-label">Accent Color</div>
+      <div class="color-row" id="colorRow">
+        <div class="swatch active" style="background:#2c3e50" onclick="selColor('#2c3e50',this)"></div>
+        <div class="swatch" style="background:#c0392b" onclick="selColor('#c0392b',this)"></div>
+        <div class="swatch" style="background:#2a5c8a" onclick="selColor('#2a5c8a',this)"></div>
+        <div class="swatch" style="background:#134e5e" onclick="selColor('#134e5e',this)"></div>
+        <div class="swatch" style="background:#f7971e" onclick="selColor('#f7971e',this)"></div>
+        <div class="swatch" style="background:#1f1c2c" onclick="selColor('#1f1c2c',this)"></div>
+        <div class="swatch" style="background:#00b4db" onclick="selColor('#00b4db',this)"></div>
+        <div class="swatch" style="background:#7b2ff7" onclick="selColor('#7b2ff7',this)"></div>
+        <div class="swatch" style="background:#f953c6" onclick="selColor('#f953c6',this)"></div>
+        <div class="swatch" style="background:#2d6a4f" onclick="selColor('#2d6a4f',this)"></div>
+        <div class="swatch" style="background:#e94560" onclick="selColor('#e94560',this)"></div>
+        <div class="swatch" style="background:#7c3aed" onclick="selColor('#7c3aed',this)"></div>
+        <div class="swatch" style="background:#003366" onclick="selColor('#003366',this)"></div>
+        <div class="swatch" style="background:#b31217" onclick="selColor('#b31217',this)"></div>
+        <div class="swatch" style="background:#1a535c" onclick="selColor('#1a535c',this)"></div>
+      </div>
+      <div class="hex-row">
+        <label>Custom</label>
+        <input type="color" id="hexNative" value="#2c3e50" oninput="syncHex(this.value)">
+        <input type="text" id="hexText" placeholder="#2c3e50" maxlength="7" oninput="syncHexText(this.value)">
+        <button class="hex-apply" onclick="applyHex()">Apply</button>
+      </div>
+      <div class="section-label">CV Font</div>
+      <div class="font-grid" id="fontGrid">
+        <div class="font-card active" onclick="selFont('Libre Baskerville, serif',this)" data-font="Libre Baskerville, serif"><div class="fn">Baskerville</div><div class="fs" style="font-family:'Libre Baskerville',serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Playfair Display, serif',this)" data-font="Playfair Display, serif"><div class="fn">Playfair</div><div class="fs" style="font-family:'Playfair Display',serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Lora, serif',this)" data-font="Lora, serif"><div class="fn">Lora</div><div class="fs" style="font-family:'Lora',serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Merriweather, serif',this)" data-font="Merriweather, serif"><div class="fn">Merriweather</div><div class="fs" style="font-family:'Merriweather',serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Cormorant Garamond, serif',this)" data-font="Cormorant Garamond, serif"><div class="fn">Cormorant</div><div class="fs" style="font-family:'Cormorant Garamond',serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Raleway, sans-serif',this)" data-font="Raleway, sans-serif"><div class="fn">Raleway</div><div class="fs" style="font-family:'Raleway',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Montserrat, sans-serif',this)" data-font="Montserrat, sans-serif"><div class="fn">Montserrat</div><div class="fs" style="font-family:'Montserrat',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Poppins, sans-serif',this)" data-font="Poppins, sans-serif"><div class="fn">Poppins</div><div class="fs" style="font-family:'Poppins',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('DM Sans, sans-serif',this)" data-font="DM Sans, sans-serif"><div class="fn">DM Sans</div><div class="fs" style="font-family:'Inter',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selFont('Fira Code, monospace',this)" data-font="Fira Code, monospace"><div class="fn">Fira Code</div><div class="fs" style="font-family:'Fira Code',monospace">Aa Bb Cc</div></div>
+      </div>
+      <div class="divider-line"></div>
+      <div class="section-label">Cover Letter Style</div>
+      <div class="cl-tmpl-grid" id="clTmplGrid">
+        <div class="cl-tmpl-card active" onclick="selClTmpl('classic',this)"><div class="cl-tmpl-preview" style="background:#f5f5f5"></div><div class="cl-tmpl-name">Classic</div></div>
+        <div class="cl-tmpl-card" onclick="selClTmpl('modern',this)"><div class="cl-tmpl-preview" style="background:#fff;border-left:5px solid var(--accent)"></div><div class="cl-tmpl-name">Modern</div></div>
+        <div class="cl-tmpl-card" onclick="selClTmpl('minimal',this)"><div class="cl-tmpl-preview" style="background:#fff"></div><div class="cl-tmpl-name">Minimal</div></div>
+        <div class="cl-tmpl-card" onclick="selClTmpl('creative',this)"><div class="cl-tmpl-preview" style="background:linear-gradient(to bottom,var(--accent) 35%,#fff 35%)"></div><div class="cl-tmpl-name">Creative</div></div>
+        <div class="cl-tmpl-card" onclick="selClTmpl('corporate',this)"><div class="cl-tmpl-preview" style="background:#fff;border-top:4px solid var(--accent)"></div><div class="cl-tmpl-name">Corporate</div></div>
+        <div class="cl-tmpl-card" onclick="selClTmpl('executive',this)"><div class="cl-tmpl-preview" style="background:#fff"></div><div class="cl-tmpl-name">Executive</div></div>
+      </div>
+      <div class="section-label">Cover Letter Font</div>
+      <div class="font-grid" id="clFontGrid">
+        <div class="font-card active" onclick="selClFont('Carlito, sans-serif',this)" data-clfont="Carlito, sans-serif"><div class="fn">Calibri</div><div class="fs" style="font-family:'Carlito',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selClFont('Arial, Helvetica, sans-serif',this)" data-clfont="Arial, Helvetica, sans-serif"><div class="fn">Arial</div><div class="fs" style="font-family:Arial,sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selClFont('Georgia, serif',this)" data-clfont="Georgia, serif"><div class="fn">Georgia</div><div class="fs" style="font-family:Georgia,serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selClFont('Times New Roman, serif',this)" data-clfont="Times New Roman, serif"><div class="fn">Times New Roman</div><div class="fs" style="font-family:'Times New Roman',serif">Aa Bb Cc</div></div>
+      </div>
+      <div class="divider-line"></div>
+      <div class="section-label">Show / Hide Sections</div>
+      <div class="toggle-list">
+        <div class="toggle-row"><span class="toggle-label">Skills</span><label class="switch"><input type="checkbox" id="togSkills" checked onchange="updatePreview()"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="toggle-label">Education</span><label class="switch"><input type="checkbox" id="togEdu" checked onchange="updatePreview()"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="toggle-label">Work Experience</span><label class="switch"><input type="checkbox" id="togExp" checked onchange="updatePreview()"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="toggle-label">Hobbies &amp; Interests</span><label class="switch"><input type="checkbox" id="togHobbies" checked onchange="updatePreview()"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="toggle-label">References</span><label class="switch"><input type="checkbox" id="togRefs" onchange="updatePreview()"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span class="toggle-label">Name in Footer</span><label class="switch"><input type="checkbox" id="togFooter" checked onchange="updatePreview()"><span class="slider"></span></label></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PREVIEW PANEL ═══════════════════ -->
+<div class="preview-panel">
+  <div class="preview-topbar">
+    <div class="preview-tabs-row">
+      <button class="preview-tab active" id="ptCV" onclick="switchPreview('cv')">📄 CV Preview</button>
+      <button class="preview-tab" id="ptCL" onclick="switchPreview('cl')">✉️ Cover Letter</button>
+    </div>
+    <div class="preview-actions">
+      <span style="font-size:11px;color:var(--text3);font-weight:500">Live Preview</span>
+    </div>
+  </div>
+  <!-- Scrollable area -->
+  <div class="preview-canvas" id="previewCanvas">
+    <div class="preview-canvas-inner" id="previewInner">
+      <div class="preview-scale-wrap" id="scaleWrap">
+        <div id="cv-pane"><div id="cvPreview"></div></div>
+        <div id="cl-pane"><div id="clPreview"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .app -->
+
+</div><!-- .app-wrapper -->
+
+<!-- ═══════════════════ HIDDEN MEASURE ═══════════════════ -->
+<div id="cv-measure"></div>
+
+<!-- ═══════════════════ DOWNLOAD MODAL ═══════════════════ -->
+<div class="modal-overlay" id="dlModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3>✏️ Review &amp; Download</h3>
+        <p>Click any text on the preview to edit before downloading</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="mtCV" onclick="switchModalTab('cv',this)">📄 CV</button>
+      <button class="modal-tab" id="mtCL" onclick="switchModalTab('cl',this)">✉️ Cover Letter</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-pane active" id="mpCV">
+        <div class="fs-bar" id="fsbCV">
+          <span class="fs-bar-label">Font Size</span>
+          <input type="range" class="fs-range" id="fsRangeCV" min="70" max="140" value="100" step="5" oninput="applyFontScale('cv',this.value)">
+          <span class="fs-pct" id="fsPctCV">100%</span>
+          <button class="fs-preset active" onclick="applyFontScale('cv',85)">S</button>
+          <button class="fs-preset active" onclick="applyFontScale('cv',100)">M</button>
+          <button class="fs-preset" onclick="applyFontScale('cv',115)">L</button>
+          <button class="fs-preset" onclick="applyFontScale('cv',130)">XL</button>
+          <button class="btn btn-ghost btn-xs" onclick="applyFontScale('cv',100)">↺</button>
+        </div>
+        <div class="edit-outer" id="eoCV"><div class="edit-wrap" id="ewCV"></div></div>
+      </div>
+      <div class="modal-pane" id="mpCL">
+        <div class="fs-bar" id="fsbCL">
+          <span class="fs-bar-label">Font Size</span>
+          <input type="range" class="fs-range" id="fsRangeCL" min="70" max="140" value="100" step="5" oninput="applyFontScale('cl',this.value)">
+          <span class="fs-pct" id="fsPctCL">100%</span>
+          <button class="fs-preset" onclick="applyFontScale('cl',85)">S</button>
+          <button class="fs-preset active" onclick="applyFontScale('cl',100)">M</button>
+          <button class="fs-preset" onclick="applyFontScale('cl',115)">L</button>
+          <button class="fs-preset" onclick="applyFontScale('cl',130)">XL</button>
+          <button class="btn btn-ghost btn-xs" onclick="applyFontScale('cl',100)">↺</button>
+        </div>
+        <div class="edit-outer" id="eoCL"><div class="edit-wrap" id="ewCL"></div></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-foot-left">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadDocx()" title="Styled DOCX — note: CSS shapes won't transfer to Word">📄 Word (.docx)</button>
+      </div>
+      <div class="modal-foot-right" id="mfCV">
+        <button class="btn btn-ghost btn-sm" onclick="dlFromModal('cl')">⬇ PDF Cover Letter</button>
+        <button class="btn btn-primary btn-sm" id="dlBtnCV" onclick="dlFromModal('cv')">⬇ Download CV as PDF</button>
+      </div>
+      <div class="modal-foot-right" id="mfCL" style="display:none">
+        <button class="btn btn-primary btn-sm" id="dlBtnCL" onclick="dlFromModal('cl')">⬇ Download Cover Letter as PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PLAIN TEXT MODAL ═══════════════════ -->
+<div class="txt-overlay" id="txtModal">
+  <div class="txt-box">
+    <div class="txt-head"><h3>📋 Plain Text Export</h3><button class="modal-close" onclick="closeTxtModal()">✕</button></div>
+    <div class="txt-body">
+      <div class="txt-actions">
+        <button class="btn btn-primary btn-sm" onclick="copyTxt()">📋 Copy</button>
+        <button class="btn btn-ghost btn-sm" onclick="dlTxt()">⬇ .txt</button>
+        <button class="btn btn-ghost btn-sm" onclick="genTxt('linkedin')">🔗 LinkedIn</button>
+        <button class="btn btn-ghost btn-sm" onclick="genTxt('ats')">🤖 ATS Clean</button>
+      </div>
+      <textarea id="txt-out" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   HOMEPAGE
+════════════════════════════════════════ */
+function _launchApp(animate) {
+  const hp = document.getElementById('homepage');
+  const app = document.querySelector('.app-wrapper');
+  hp.style.display = 'none';
+  document.body.classList.remove('on-homepage');
+  if (animate) app.classList.add('visible');
+  if (!window._appInited) {
+    window._appInited = true;
+    loadState();
+    if (!eduList.length) addEdu();
+    if (!expList.length) addExp();
+    updatePreview();
+    initClDrag();
+  }
+}
+
+function startApp() {
+  try { localStorage.setItem('draftly_seen','1'); } catch(e){}
+  const hp = document.getElementById('homepage');
+  hp.classList.add('exiting');
+  setTimeout(() => _launchApp(true), 340);
+}
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+let curTmpl = 'classic';
+let curColor = '#2c3e50';
+let curFont  = 'Libre Baskerville, serif';
+let curClFont = 'Carlito, sans-serif';
+let curClTmpl = 'classic';
+let clParaOrder = ['intro','body','close'];
+let summaryLocked = false;
+let photoURL = null;
+let eduList = [], expList = [], refList = [];
+let eduCtr = 0, expCtr = 0, refCtr = 0;
+let isLight = true; // white/light is the default theme
+
+/* ════════════════════════════════════════
+   NAV SWITCHING
+════════════════════════════════════════ */
+function switchNav(name, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Update mid-header title/description (single header element)
+  const titles = {
+    personal:'Personal Info', education:'Education',
+    experience:'Experience', extras:'Hobbies & References',
+    cover:'Cover Letter', design:'Design & Style'
+  };
+  const descs = {
+    personal:'Your contact details & profile summary',
+    education:'Your academic background',
+    experience:'Work history & achievements',
+    extras:'Hobbies, interests & references',
+    cover:'Personalised cover letter generator',
+    design:'Templates, colours & fonts'
+  };
+  const h2 = document.getElementById('mid-h2');
+  const hp = document.getElementById('mid-hp');
+  if (h2) h2.textContent = titles[name] || name;
+  if (hp) hp.textContent = descs[name] || '';
+
+  // Show correct tab section
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('ts-' + name)?.classList.add('active');
+
+  if (name === 'cover') updateATS();
+}
+
+/* ════════════════════════════════════════
+   MOBILE NAV
+════════════════════════════════════════ */
+function mobNav(name, btn) {
+  // Update active state on mobile bottom nav
+  document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const midPanel = document.querySelector('.mid-panel');
+  const previewPanel = document.querySelector('.preview-panel');
+
+  if (name === 'preview') {
+    midPanel.classList.add('mob-hidden');
+    previewPanel.classList.add('mob-visible');
+    // Give the panel transition time to finish before scaling
+    setTimeout(scalePreview, 80);
+  } else {
+    midPanel.classList.remove('mob-hidden');
+    previewPanel.classList.remove('mob-visible');
+
+    const titles = {
+      personal:'Personal Info', education:'Education',
+      experience:'Experience', extras:'Hobbies & References',
+      cover:'Cover Letter', design:'Design & Style'
+    };
+    const descs = {
+      personal:'Your contact details & profile summary',
+      education:'Your academic background',
+      experience:'Work history & achievements',
+      extras:'Hobbies, interests & references',
+      cover:'Personalised cover letter generator',
+      design:'Templates, colours & fonts'
+    };
+    const h2 = document.getElementById('mid-h2');
+    const hp = document.getElementById('mid-hp');
+    if (h2) h2.textContent = titles[name] || name;
+    if (hp) hp.textContent = descs[name] || '';
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('ts-' + name)?.classList.add('active');
+    // Sync desktop sidenav active state too
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('nbtn-' + name)?.classList.add('active');
+    if (name === 'cover') updateATS();
+  }
+}
+
+/* ════════════════════════════════════════
+   DYNAMIC ENTRIES
+════════════════════════════════════════ */
+function addEdu(d) {
+  const id = ++eduCtr; eduList.push(id);
+  const dd = d || {};
+  document.getElementById('edu-list').insertAdjacentHTML('beforeend', `
+    <div class="entry-card" id="ec-edu-${id}" draggable="true"
+      ondragstart="ds(event,'edu',${id})" ondragover="dov(event)" ondrop="dp(event,'edu')" ondragend="de(event)">
+      <div class="card-top"><span class="drag-handle">⠿</span><span class="card-tag">Education #${eduList.length}</span><button class="remove-btn" onclick="rmEntry('edu',${id})">Remove</button></div>
+      <div class="field"><label>School / University</label><input type="text" id="edu-school-${id}" value="${dd.school||''}" placeholder="Ghana Communication Technology University" oninput="updatePreview()"></div>
+      <div class="field"><label>Degree / Qualification</label><input type="text" id="edu-degree-${id}" value="${dd.degree||''}" placeholder="BSc. Software Engineering" oninput="updatePreview()"></div>
+      <div class="row2"><div class="field"><label>Start Year</label><input type="text" id="edu-start-${id}" value="${dd.start||''}" placeholder="2018" oninput="updatePreview()"></div><div class="field"><label>End Year</label><input type="text" id="edu-end-${id}" value="${dd.end||''}" placeholder="2022" oninput="updatePreview()"></div></div>
+    </div>`);
+  updatePreview();
+}
+function addExp(d) {
+  const id = ++expCtr; expList.push(id);
+  const dd = d || {};
+  document.getElementById('exp-list').insertAdjacentHTML('beforeend', `
+    <div class="entry-card" id="ec-exp-${id}" draggable="true"
+      ondragstart="ds(event,'exp',${id})" ondragover="dov(event)" ondrop="dp(event,'exp')" ondragend="de(event)">
+      <div class="card-top"><span class="drag-handle">⠿</span><span class="card-tag">Experience #${expList.length}</span><button class="remove-btn" onclick="rmEntry('exp',${id})">Remove</button></div>
+      <div class="field"><label>Company</label><input type="text" id="exp-company-${id}" value="${dd.company||''}" placeholder="Adusei Media" oninput="updatePreview()"></div>
+      <div class="field"><label>Role / Position</label><input type="text" id="exp-role-${id}" value="${dd.role||''}" placeholder="Frontend Developer" oninput="updatePreview()"></div>
+      <div class="row2"><div class="field"><label>Start</label><input type="text" id="exp-start-${id}" value="${dd.start||''}" placeholder="Jan 2021" oninput="updatePreview()"></div><div class="field"><label>End</label><input type="text" id="exp-end-${id}" value="${dd.end||''}" placeholder="Present" oninput="updatePreview()"></div></div>
+      <div class="field"><label>Responsibilities / Achievements</label><textarea id="exp-desc-${id}" placeholder="Add each point on a new line:&#10;1. Developed responsive web apps&#10;2. Led a team of 4 developers" oninput="updatePreview()">${dd.desc||''}</textarea></div>
+    </div>`);
+  updatePreview();
+}
+function addRef(d) {
+  const id = ++refCtr; refList.push(id);
+  const dd = d || {};
+  document.getElementById('ref-list').insertAdjacentHTML('beforeend', `
+    <div class="entry-card" id="ec-ref-${id}">
+      <div class="card-top"><span class="card-tag">Reference #${refList.length}</span><button class="remove-btn" onclick="rmEntry('ref',${id})">Remove</button></div>
+      <div class="field"><label>Full Name</label><input type="text" id="ref-name-${id}" value="${dd.name||''}" placeholder="Dr. Kofi Mensah" oninput="updatePreview()"></div>
+      <div class="field"><label>Institution</label><input type="text" id="ref-inst-${id}" value="${dd.inst||''}" placeholder="University of Ghana" oninput="updatePreview()"></div>
+      <div class="field"><label>Email</label><input type="email" id="ref-email-${id}" value="${dd.email||''}" placeholder="k.mensah@ug.edu.gh" oninput="updatePreview()"></div>
+      <div class="field"><label>Phone <small style="opacity:.5;text-transform:none;letter-spacing:0">(optional)</small></label><input type="text" id="ref-phone-${id}" value="${dd.phone||''}" placeholder="+233 55 000 0000" oninput="updatePreview()"></div>
+    </div>`);
+  updatePreview();
+}
+function rmEntry(type, id) {
+  if (type==='edu') { eduList=eduList.filter(x=>x!==id); document.getElementById('ec-edu-'+id)?.remove(); }
+  else if (type==='exp') { expList=expList.filter(x=>x!==id); document.getElementById('ec-exp-'+id)?.remove(); }
+  else { refList=refList.filter(x=>x!==id); document.getElementById('ec-ref-'+id)?.remove(); }
+  updatePreview();
+}
+function getEduData() { return eduList.map(id=>({school:v('edu-school-'+id),degree:v('edu-degree-'+id),start:v('edu-start-'+id),end:v('edu-end-'+id)})).filter(e=>e.school||e.degree); }
+function getExpData() { return expList.map(id=>({company:v('exp-company-'+id),role:v('exp-role-'+id),start:v('exp-start-'+id),end:v('exp-end-'+id),desc:v('exp-desc-'+id)})).filter(e=>e.company||e.role); }
+function getRefData() { return refList.map(id=>({name:v('ref-name-'+id),inst:v('ref-inst-'+id),email:v('ref-email-'+id),phone:v('ref-phone-'+id)})).filter(r=>r.name); }
+function v(id) { return document.getElementById(id)?.value?.trim()||''; }
+
+/* ════════════════════════════════════════
+   DRAG REORDER
+════════════════════════════════════════ */
+let dragT=null,dragId=null;
+function ds(e,t,id){ dragT=t;dragId=id;e.currentTarget.classList.add('dragging');e.dataTransfer.effectAllowed='move'; }
+function dov(e){ e.preventDefault();e.currentTarget.classList.add('over'); }
+function dp(e,t){
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  if(dragT!==t) return;
+  const tId=parseInt(e.currentTarget.id.split('-').pop());
+  if(tId===dragId) return;
+  const list=t==='edu'?eduList:expList;
+  const si=list.indexOf(dragId),ti=list.indexOf(tId);
+  list.splice(si,1);list.splice(ti,0,dragId);
+  const cont=document.getElementById(t==='edu'?'edu-list':'exp-list');
+  const src=document.getElementById(`ec-${t}-${dragId}`);
+  const tgt=document.getElementById(`ec-${t}-${tId}`);
+  si<ti?tgt.insertAdjacentElement('afterend',src):tgt.insertAdjacentElement('beforebegin',src);
+  updatePreview();
+}
+function de(e){ document.querySelectorAll('.entry-card').forEach(c=>{c.classList.remove('dragging');c.classList.remove('over')}); dragT=null;dragId=null; }
+
+/* ════════════════════════════════════════
+   DATA COLLECTION
+════════════════════════════════════════ */
+function getData() {
+  return {
+    name: v('fullName')||'Your Name',
+    postalAddress: v('postalAddress'),
+    email: v('email')||'email@example.com',
+    phone1: v('phone1'), phone2: v('phone2'),
+    location: v('location'),
+    jobTitle: v('jobTitle'),
+    expLevel: document.getElementById('expLevel')?.value||'mid',
+    profileSummary: v('profileSummary'),
+    skills: v('skills'),
+    eduList: getEduData(),
+    expList: getExpData(),
+    refList: getRefData(),
+    hobbies: v('hobbies'),
+    clJobTitle: v('clJobTitle'), clCompany: v('clCompany'),
+    clSkills: v('clSkills'), clAchievement: v('clAchievement'),
+    clAddrType: document.getElementById('clAddrType')?.value||'hrm',
+    clFirst: v('clFirst'), clLast: v('clLast'),
+    clPersonTitle: v('clPersonTitle'),
+    clPostal: v('clPostal'), clRecipientLoc: v('clRecipientLoc'),
+    showSkills: document.getElementById('togSkills')?.checked ?? true,
+    showEdu: document.getElementById('togEdu')?.checked ?? true,
+    showExp: document.getElementById('togExp')?.checked ?? true,
+    showHobbies: document.getElementById('togHobbies')?.checked ?? true,
+    showRefs: document.getElementById('togRefs')?.checked ?? false,
+    showFooter: document.getElementById('togFooter')?.checked ?? true,
+    photo: photoURL,
+  };
+}
+
+/* ════════════════════════════════════════
+   SUMMARY GENERATION
+════════════════════════════════════════ */
+function genSummary(name,title,skills,level) {
+  if (!title) return 'A dedicated professional committed to excellence and continuous growth.';
+  const fn = (name&&name!=='Your Name') ? name.split(' ')[0] : 'This professional';
+  const sk = skills ? skills.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3).join(', ') : 'a wide range of professional skills';
+  const intros = {student:['An ambitious and driven','A motivated and eager'],entry:['A results-driven','A proactive and committed'],mid:['A skilled and experienced','A results-oriented'],senior:['A highly accomplished','A seasoned and visionary']};
+  const descs = {student:'eager to apply fresh academic knowledge in practice',entry:'with a strong foundation and track record of quality outcomes',mid:'with a proven record of delivering impactful results',senior:'with extensive expertise and a history of leadership excellence'};
+  const arr=intros[level]||intros.mid;
+  const intro=arr[Math.floor(Math.random()*arr.length)];
+  const ld=descs[level]||descs.mid;
+  const variants=[
+    `${intro} ${title} ${ld}. Skilled in ${sk}, ${fn} consistently delivers work that reflects precision and professionalism. Combines technical ability with clear communication and collaborative problem-solving, driven by a genuine commitment to creating meaningful impact.`,
+    `${intro} ${title} with deep proficiency in ${sk}. ${fn} brings a disciplined approach and a track record of delivering solutions that matter, ${ld}. Adaptable, growth-oriented, and passionate about staying ahead of industry developments.`,
+    `A ${level==='student'?'promising':'capable'} ${title} who combines expertise in ${sk} with a genuine passion for meaningful work. ${fn} is recognised for ${ld}, always approaching challenges with focus and creative energy. Embraces collaboration and values continuous learning.`,
+    `${intro} ${title} whose strength lies in ${sk}. Approaching every project with strategy and purpose, ${fn} has built a reputation for reliability, quality, and innovation—${ld}. Brings enthusiasm, resilience, and an unwavering commitment to exceeding expectations.`,
+  ];
+  return variants[Math.floor(Math.random()*variants.length)];
+}
+function autoSummary() {
+  if (summaryLocked) return;
+  const el = document.getElementById('profileSummary');
+  if (!el) return;
+  const d = getData();
+  el.value = genSummary(d.name, d.jobTitle, d.skills, d.expLevel);
+}
+function regen() {
+  summaryLocked = false;
+  const el = document.getElementById('profileSummary');
+  const d = getData();
+  if (el) el.value = genSummary(d.name, d.jobTitle, d.skills, d.expLevel);
+  updatePreview();
+}
+function applyIndustry() {
+  const s = document.getElementById('industrySelect');
+  const jt = document.getElementById('jobTitle');
+  if (s?.value && jt) { jt.value = s.value; autoSummary(); updatePreview(); }
+}
+function toggleAddrPerson() {
+  const v = document.getElementById('clAddrType')?.value;
+  document.getElementById('clPersonFields').style.display = v==='person'?'block':'none';
+  updatePreview();
+}
+
+/* ════════════════════════════════════════
+   DESIGN SELECTORS
+════════════════════════════════════════ */
+function selTmpl(name, el) { curTmpl=name; document.querySelectorAll('.tmpl-card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); updatePreview(); }
+function selColor(c, el) { curColor=c; document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active')); el.classList.add('active'); document.getElementById('hexNative').value=c; document.getElementById('hexText').value=c; updatePreview(); }
+function selFont(f, el) { curFont=f; document.querySelectorAll('#fontGrid .font-card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); updatePreview(); }
+function selClFont(f, el) { curClFont=f; document.querySelectorAll('#clFontGrid .font-card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); updatePreview(); }
+function selClTmpl(n, el) { curClTmpl=n; document.querySelectorAll('.cl-tmpl-card').forEach(c=>c.classList.remove('active')); el.classList.add('active'); updatePreview(); }
+function syncHex(v) { document.getElementById('hexText').value=v; }
+function syncHexText(v) { if(/^#[0-9a-fA-F]{6}$/.test(v)) document.getElementById('hexNative').value=v; }
+function applyHex() {
+  let val = document.getElementById('hexText').value.trim();
+  if (!val.startsWith('#')) val='#'+val;
+  if (!/^#[0-9a-fA-F]{6}$/.test(val)) return;
+  curColor=val; document.getElementById('hexNative').value=val;
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  updatePreview();
+}
+
+/* ════════════════════════════════════════
+   PHOTO
+════════════════════════════════════════ */
+function handlePhoto(inp) {
+  const f = inp.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    photoURL = e.target.result;
+    const img = document.getElementById('photoImg');
+    const em  = document.getElementById('photoEmoji');
+    img.src = photoURL; img.style.display='block'; em.style.display='none';
+    updatePreview();
+  };
+  r.readAsDataURL(f);
+}
+function removePhoto() {
+  photoURL=null;
+  const img=document.getElementById('photoImg');
+  const em=document.getElementById('photoEmoji');
+  img.src='';img.style.display='none';em.style.display='';
+  document.getElementById('photoInput').value='';
+  updatePreview();
+}
+
+/* ════════════════════════════════════════
+   CV HTML BUILDERS
+════════════════════════════════════════ */
+function contactLine(d) {
+  const l1=[d.postalAddress,d.email].filter(Boolean).join(' · ');
+  const l2=[[d.phone1,d.phone2].filter(Boolean).join(' · '),d.location].filter(Boolean).join(' · ');
+  return [l1,l2].filter(Boolean).join('<br>');
+}
+function inits(n) { return (n||'YN').split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase(); }
+function fmtDesc(desc) {
+  if (!desc) return '';
+  const lines=desc.split('\n').map(l=>l.trim()).filter(Boolean);
+  if (lines.length<=1 && !/^\d+[\.\)]\s/.test(desc)) return `<span>${desc}</span>`;
+  return lines.map((l,i)=>{const s=l.replace(/^[-•*]\s*/,'').replace(/^\d+[\.\)]\s*/,'');return `<div class="exp-point"><span class="exp-point-num">${i+1}.</span> ${s}</div>`;}).join('');
+}
+function buildBullets(items) { if(!items?.length)return''; return `<ul class="cv-bullet-list">${items.map(i=>`<li>${i}</li>`).join('')}</ul>`; }
+function buildHobbies(h) { if(!h)return''; const items=h.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean); return buildBullets(items); }
+function buildRefs(refs) {
+  if (!refs?.length) return '<p class="ref-none">Available upon request.</p>';
+  return `<div class="refs-grid">${refs.map(r=>`<div class="ref-item"><div class="ref-name">${r.name}</div>${r.inst?`<div class="ref-meta">${r.inst}</div>`:''} ${r.email?`<div class="ref-meta">✉ ${r.email}</div>`:''} ${r.phone?`<div class="ref-meta">📞 ${r.phone}</div>`:''}</div>`).join('')}</div>`;
+}
+function photoEl(d, cls='cv-avatar', initSize=40, fontSize=34) {
+  const content = d.photo ? `<img src="${d.photo}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;">` : `<span style="font-size:${fontSize}px;font-weight:800">${inits(d.name)}</span>`;
+  return `<div class="${cls}">${content}</div>`;
+}
+
+function buildCVBody(d, c) {
+  // c = class prefix (e.g. 'classic')
+  const parts=[];
+  const ST = title => {
+    if(c==='executive') return `<div class="s-divider"><div class="s-line"></div><div class="s-title">${title}</div><div class="s-line"></div></div>`;
+    return `<div class="${c==='modern'?'ms-title':c==='sidebar'?'ms-title':'s-title'}">${title}</div>`;
+  };
+  // Summary
+  const summary = d.profileSummary || genSummary(d.name,d.jobTitle,d.skills,d.expLevel);
+  if (summary) { parts.push(ST('Profile Summary')); parts.push(`<div class="summary-txt">${summary}</div>`); }
+  // Skills — inline for sidebar/modern
+  if(d.showSkills && d.skills) {
+    const skills=d.skills.split(',').map(s=>s.trim()).filter(Boolean);
+    if (c==='tech') {
+      parts.push(ST('Skills'));
+      parts.push(`<div>${skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')}</div>`);
+    } else if (c==='professional') {
+      // skill bars on sidebar — skip here
+    } else {
+      parts.push(ST('Skills'));
+      const cls2 = (c==='executive') ? 'skills-list' : 'skills-wrap';
+      const itemCls = 'skill-badge';
+      parts.push(`<div class="${cls2}">${skills.map(s=>`<span class="${itemCls}">${s}</span>`).join('')}</div>`);
+    }
+  }
+  // Experience
+  if(d.showExp && d.expList?.length) {
+    parts.push(ST('Work Experience'));
+    d.expList.forEach(e=>{
+      const period=[e.start,e.end].filter(Boolean).join(' – ');
+      parts.push(`<div class="exp-item"><div class="exp-role">${e.role}</div><div class="exp-co">${e.company}${period?' · '+period:''}</div><div class="exp-desc">${fmtDesc(e.desc)}</div></div>`);
+    });
+  }
+  // Education
+  if(d.showEdu && d.eduList?.length) {
+    parts.push(ST('Education'));
+    d.eduList.forEach(e=>{
+      const yr=[e.start,e.end].filter(Boolean).join(' – ');
+      parts.push(`<div class="edu-item"><div class="edu-deg">${e.degree}</div><div class="edu-school">${e.school}</div>${yr?`<div class="edu-yr">${yr}</div>`:''}</div>`);
+    });
+  }
+  // Hobbies
+  if(d.showHobbies && d.hobbies) {
+    parts.push(ST('Hobbies & Interests'));
+    parts.push(buildHobbies(d.hobbies));
+  }
+  // References
+  if(d.showRefs) {
+    parts.push(ST('References'));
+    parts.push(buildRefs(d.refList));
+  }
+  return parts.join('');
+}
+
+function buildCV(d) {
+  const sty=`--th:${curColor};--cv-font:${curFont}`;
+  const contact=contactLine(d);
+  const role=d.jobTitle||'Professional';
+  const c=curTmpl;
+
+  if(c==='modern') {
+    // sidebar left, skills on sidebar
+    const sideSkills = d.showSkills && d.skills ? d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ss-skill">• ${s}</div>`).join('') : '';
+    const sideContact = [d.postalAddress&&`<div class="cv-contact-i">📍 ${d.postalAddress}</div>`,d.email&&`<div class="cv-contact-i">✉ ${d.email}</div>`,d.phone1&&`<div class="cv-contact-i">📞 ${d.phone1}</div>`,d.phone2&&`<div class="cv-contact-i">📞 ${d.phone2}</div>`,d.location&&`<div class="cv-contact-i">🌍 ${d.location}</div>`].filter(Boolean).join('');
+    const mainBody=buildCVBodyForSplit(d,'modern');
+    return `<div class="cv-modern" style="${sty}"><div class="cv-side">${d.photo?`<div style="width:80px;height:80px;border-radius:50%;margin:0 auto 18px;overflow:hidden"><img src="${d.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>`:''}<div class="cv-name">${d.name}</div><div class="cv-role">${role}</div>${sideContact}${sideSkills?`<div class="ss-title">Skills</div>${sideSkills}`:''}</div><div class="cv-main">${mainBody}</div></div>`;
+  }
+  if(c==='professional') {
+    const sideSkills = d.showSkills && d.skills ? d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<div class="skill-bar"><div class="skill-name">${s}</div><div class="skill-track"><div class="skill-fill" style="width:75%"></div></div></div>`).join('') : '';
+    const sideEdu = d.showEdu && d.eduList?.length ? d.eduList.map(e=>{const yr=[e.start,e.end].filter(Boolean).join('–');return `<div class="edu-item"><div class="edu-deg">${e.degree}</div><div class="edu-school">${e.school}</div>${yr?`<div class="edu-yr">${yr}</div>`:''}</div>`;}).join('') : '';
+    const mainBody=buildCVBodyForSplit(d,'professional');
+    const photo=d.photo?`<img src="${d.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`:inits(d.name);
+    return `<div class="cv-professional" style="${sty}"><div class="cv-head"><div class="cv-avatar">${d.photo?`<img src="${d.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`:inits(d.name)}</div><div><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div></div><div class="cv-cols"><div class="cv-maincol">${mainBody}</div><div class="cv-sidecol">${sideSkills?`<div class="s-title">Skills</div>${sideSkills}`:''} ${sideEdu?`<div class="s-title">Education</div>${sideEdu}`:''}</div></div></div>`;
+  }
+  if(c==='tech') {
+    const sideSkills=d.showSkills&&d.skills?d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="skill-tag">${s}</span>`).join(''):'';
+    const sideEdu=d.showEdu&&d.eduList?.length?d.eduList.map(e=>{const yr=[e.start,e.end].filter(Boolean).join('–');return `<div class="edu-item"><div class="edu-deg">${e.degree}</div><div class="edu-school">${e.school}</div>${yr?`<div class="edu-yr">${yr}</div>`:''}</div>`;}).join(''):'';
+    const mainBody=buildCVBodyForSplit(d,'tech');
+    return `<div class="cv-tech" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-cols"><div class="cv-maincol">${mainBody}</div><div class="cv-sidecol">${sideSkills?`<div class="s-title">Skills</div><div>${sideSkills}</div>`:''} ${sideEdu?`<div class="s-title">Education</div>${sideEdu}`:''}</div></div></div>`;
+  }
+  if(c==='sidebar') {
+    const sideContact=[d.postalAddress&&`<div class="cv-contact-i">📍 ${d.postalAddress}</div>`,d.email&&`<div class="cv-contact-i">✉ ${d.email}</div>`,d.phone1&&`<div class="cv-contact-i">📞 ${d.phone1}</div>`,d.phone2&&`<div class="cv-contact-i">📞 ${d.phone2}</div>`,d.location&&`<div class="cv-contact-i">🌍 ${d.location}</div>`].filter(Boolean).join('');
+    const sideSkills=d.showSkills&&d.skills?d.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<div class="cv-contact-i">• ${s}</div>`).join(''):'';
+    const sideEdu=d.showEdu&&d.eduList?.length?d.eduList.map(e=>{const yr=[e.start,e.end].filter(Boolean).join('–');return `<div class="edu-item"><div class="edu-deg">${e.degree}</div><div class="edu-school">${e.school}</div>${yr?`<div class="edu-yr">${yr}</div>`:''}</div>`;}).join(''):'';
+    const mainBody=buildCVBodyForSplit(d,'sidebar');
+    return `<div class="cv-sidebar" style="${sty}"><div class="cv-side">${d.photo?`<div class="cv-avatar"><img src="${d.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>`:`<div class="cv-avatar">${inits(d.name)}</div>`}<div class="cv-name">${d.name}</div><div class="cv-role">${role}</div>${sideContact?`<div class="ss-title">Contact</div>${sideContact}`:''} ${sideSkills?`<div class="ss-title">Skills</div>${sideSkills}`:''} ${sideEdu?`<div class="ss-title">Education</div>${sideEdu}`:''}</div><div class="cv-main">${mainBody}</div></div>`;
+  }
+  // Standard single-column templates
+  const body=buildCVBody(d,c);
+  if(c==='executive') return `<div class="cv-executive" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-body">${body}</div></div>`;
+  if(c==='minimal') return `<div class="cv-minimal" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-body">${body}</div></div>`;
+  if(c==='corporate') return `<div class="cv-corporate" style="${sty}"><div class="cv-head"><div class="cv-head-left"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div></div><div><div class="cv-contact-i">${d.email||''}</div><div class="cv-contact-i">${[d.phone1,d.phone2].filter(Boolean).join(' | ')}</div><div class="cv-contact-i">${d.location||''}</div></div></div><div class="cv-body">${body}</div></div>`;
+
+  // ── NEW TEMPLATES ──
+  if(c==='bold') return `<div class="cv-bold" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-body">${body}</div></div>`;
+  if(c==='elegant') return `<div class="cv-elegant" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div><div class="cv-accent"></div></div><div class="cv-body">${body}</div></div>`;
+  if(c==='academic') return `<div class="cv-academic" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-body">${body}</div></div>`;
+
+  if(c==='magazine') {
+    const ctRight=[
+      d.email&&`<span class="cv-contact-label">Email</span>${d.email}`,
+      [d.phone1,d.phone2].filter(Boolean).length&&`<span class="cv-contact-label">Phone</span>${[d.phone1,d.phone2].filter(Boolean).join(' / ')}`,
+      d.location&&`<span class="cv-contact-label">Location</span>${d.location}`,
+      d.postalAddress&&`<span class="cv-contact-label">Address</span>${d.postalAddress}`,
+    ].filter(Boolean).join('');
+    return `<div class="cv-magazine" style="${sty}"><div class="cv-head"><div class="cv-head-left"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div></div><div class="cv-head-right"><div class="cv-contact">${ctRight}</div></div></div><div class="cv-body">${body}</div></div>`;
+  }
+
+  if(c==='infographic') {
+    const sideContact=[
+      d.email&&`<div class="cv-contact-i"><span class="ic">✉</span><span>${d.email}</span></div>`,
+      d.phone1&&`<div class="cv-contact-i"><span class="ic">📞</span><span>${d.phone1}</span></div>`,
+      d.phone2&&`<div class="cv-contact-i"><span class="ic">📞</span><span>${d.phone2}</span></div>`,
+      d.location&&`<div class="cv-contact-i"><span class="ic">📍</span><span>${d.location}</span></div>`,
+      d.postalAddress&&`<div class="cv-contact-i"><span class="ic">🏠</span><span>${d.postalAddress}</span></div>`,
+    ].filter(Boolean).join('');
+    const skillBars = d.showSkills && d.skills
+      ? d.skills.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8).map(s=>`<div class="skill-bar-wrap"><div class="skill-bar-name">${s}</div><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></div>`).join('')
+      : '';
+    const sideEdu = d.showEdu && d.eduList?.length
+      ? d.eduList.map(e=>`<div class="edu-item"><div class="edu-deg">${e.degree}</div><div class="edu-school">${e.school}</div>${[e.start,e.end].filter(Boolean).length?`<div class="edu-yr">${[e.start,e.end].filter(Boolean).join('–')}</div>`:''}</div>`).join('')
+      : '';
+    const photoContent = d.photo ? `<img src="${d.photo}" alt="">` : `<span style="color:#fff;font-size:22px;font-weight:800">${inits(d.name)}</span>`;
+    const mainBody = buildCVBodyForSplit(d,'infographic');
+    return `<div class="cv-infographic" style="${sty}"><div class="cv-side"><div class="cv-photo">${photoContent}</div><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div>${sideContact?`<div class="si-title">Contact</div>${sideContact}`:''}${skillBars?`<div class="si-title">Skills</div>${skillBars}`:''}${sideEdu?`<div class="si-title">Education</div>${sideEdu}`:''}</div><div class="cv-main">${mainBody}</div></div>`;
+  }
+
+  // classic, creative (fallback)
+  return `<div class="cv-${c}" style="${sty}"><div class="cv-head"><div class="cv-name">${d.name}</div><div class="cv-role">${role}</div><div class="cv-contact">${contact}</div></div><div class="cv-body">${body}</div></div>`;
+}
+
+// For split templates: no skills/edu in body (those go sidebar)
+function buildCVBodyForSplit(d,c) {
+  const parts=[];
+  const ST=title=>`<div class="${(c==='modern'||c==='sidebar'||c==='infographic')?'ms-title':c==='tech'?'s-title':'s-title'}">${title}</div>`;
+  const summary=d.profileSummary||genSummary(d.name,d.jobTitle,d.skills,d.expLevel);
+  if(summary){parts.push(ST('Profile Summary'));parts.push(`<div class="summary-txt">${summary}</div>`);}
+  if(d.showExp&&d.expList?.length){
+    parts.push(ST('Work Experience'));
+    d.expList.forEach(e=>{const period=[e.start,e.end].filter(Boolean).join(' – ');parts.push(`<div class="exp-item"><div class="exp-role">${e.role}</div><div class="exp-co">${e.company}${period?' · '+period:''}</div><div class="exp-desc">${fmtDesc(e.desc)}</div></div>`);});
+  }
+  // For modern/sidebar, edu on side — skip here
+  if(c==='tech'&&d.showExp&&!d.expList?.length) {} // nothing
+  if(d.showHobbies&&d.hobbies){parts.push(ST('Hobbies & Interests'));parts.push(buildHobbies(d.hobbies));}
+  if(d.showRefs){parts.push(ST('References'));parts.push(buildRefs(d.refList));}
+  return parts.join('');
+}
+
+/* ════════════════════════════════════════
+   PAGINATION
+════════════════════════════════════════ */
+function paginateCV(rawHTML, showFooter) {
+  const PAGE_H=1123, FTR_H=52, HDR_H=60;
+  const CONT1=PAGE_H-FTR_H, CONTN=PAGE_H-FTR_H-HDR_H;
+  function mkFooter(n,tot,name){
+    const nm=(showFooter&&name&&name!=='Your Name')?`<span class="footer-name">${name}</span>`:'';
+    return `<div class="cv-page-footer">${nm}<span class="pg-num" style="${nm?'':'margin-left:auto;'}">Page ${n}${tot>1?' of '+tot:''}</span></div>`;
+  }
+  const host=document.createElement('div');
+  host.style.cssText=`width:794px;position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;`;
+  host.innerHTML=rawHTML;
+  document.body.appendChild(host);
+  const root=host.firstElementChild;
+  if(!root){document.body.removeChild(host);return `<div class="cv-page">${rawHTML}${mkFooter(1,1,'')}</div>`;}
+  const personName=(root.querySelector('.cv-name')||{}).textContent?.trim()||'';
+  const tag=root.tagName.toLowerCase(),cls=root.className,sty=root.getAttribute('style')||'';
+  const headEl=root.querySelector('.cv-head');
+  const bodyEl=root.querySelector('.cv-body')||root.querySelector('.cv-maincol')||root.querySelector('.cv-main');
+  // split-layout (no cv-head) — Modern, Infographic, Sidebar, Tech, Professional
+  if(!headEl){
+    const mainCol=root.querySelector('.cv-main')||root.querySelector('.cv-maincol');
+    if(!mainCol){document.body.removeChild(host);return `<div class="cv-page">${rawHTML}${mkFooter(1,1,personName)}</div>`;}
+    const mainCls=mainCol.className;
+
+    // ── Measure blocks at the ACTUAL main-column width ──
+    // In a grid layout the main col is narrower than 794px so we must measure
+    // at the real rendered width, otherwise offsetHeight is underestimated.
+    const mainColW = mainCol.getBoundingClientRect().width || mainCol.offsetWidth || 540;
+    const measureHost = document.createElement('div');
+    measureHost.style.cssText = `position:absolute;left:-9999px;top:0;width:${mainColW}px;visibility:hidden;pointer-events:none;`;
+    document.body.appendChild(measureHost);
+
+    const blocks = Array.from(mainCol.children);
+    // Clone each block into the isolated measure host and record real heights
+    const blockData = blocks.map(b => {
+      const clone = b.cloneNode(true);
+      // Carry over relevant classes from the template so fonts/sizes are correct
+      clone.className = b.className;
+      measureHost.appendChild(clone);
+      const h = clone.offsetHeight;
+      measureHost.removeChild(clone);
+      return { html: b.outerHTML, h };
+    });
+    document.body.removeChild(measureHost);
+
+    // Assign blocks to pages using real measured heights
+    function assignMeasured(data, l1, ln) {
+      if (!data.length) return [[]];
+      const pages = [[]]; let pi = 0, used = 0, lim = l1;
+      data.forEach(({html, h}) => {
+        const bh = h + 10;
+        if (used + bh > lim && pages[pi].length > 0) { pages.push([]); pi++; used = 0; lim = ln; }
+        pages[pi].push(html); used += bh;
+      });
+      return pages;
+    }
+    const assigned = assignMeasured(blockData, CONT1, CONTN);
+
+    document.body.removeChild(host);
+    if(assigned.length===1) return `<div class="cv-page">${rawHTML.replace(mainCol.outerHTML,`<div class="${mainCls}">${blockData.map(b=>b.html).join('')}</div>`)}${mkFooter(1,1,personName)}</div>`;
+    const tot=assigned.length;
+    const thMatch=sty.match(/--th:([^;]+)/);
+    const thColor=thMatch?thMatch[1].trim():'#2c3e50';
+    return assigned.map((pg,i)=>{
+      const mh=`<div class="${mainCls}">${pg.join('')}</div>`;
+      if(i===0) return `<div class="cv-page">${rawHTML.replace(mainCol.outerHTML,mh)}${mkFooter(1,tot,personName)}</div>`;
+      // Continuation: thin accent bar + full-width main content (no sidebar)
+      return `<div class="cv-page" style="background:#fff;position:relative;">
+        <div style="background:${thColor};height:6px;width:100%;position:absolute;top:0;left:0;right:0;z-index:10;"></div>
+        <div style="height:18px;"></div>
+        <div class="${cls.split(' ')[0]}" style="${sty};display:block !important;background:#fff !important;">
+          <div class="${mainCls}" style="padding:18px 52px 20px;background:#fff;">${pg.join('')}</div>
+        </div>
+        ${mkFooter(i+1,tot,personName)}
+      </div>`;
+    }).join('');
+  }
+  if(!bodyEl){document.body.removeChild(host);return `<div class="cv-page">${rawHTML}${mkFooter(1,1,personName)}</div>`;}
+  const headH=headEl.offsetHeight, headHTML=headEl.outerHTML;
+  const bodyCls=bodyEl.className, bodyStyle=bodyEl.getAttribute('style')||'';
+  const page1Limit=CONT1-headH, contLimit=CONTN;
+  const blocks=Array.from(bodyEl.children);
+  const assigned=assignBlocks(blocks,page1Limit,contLimit);
+  document.body.removeChild(host);
+  const tot=assigned.length;
+  return assigned.map((pg,i)=>{
+    const bodyHTML=pg.join('');
+    if(i===0) return `<div class="cv-page"><${tag} class="${cls}" style="${sty}">${headHTML}<div class="${bodyCls}"${bodyStyle?` style="${bodyStyle}"`:``}>${bodyHTML}</div></${tag}>${mkFooter(1,tot,personName)}</div>`;
+    return `<div class="cv-page"><div style="background:var(--th,#2c3e50);height:5px;position:absolute;top:0;left:0;right:0;z-index:10"></div><div style="height:56px"></div><${tag} class="${cls}" style="${sty}"><div class="${bodyCls}"${bodyStyle?` style="${bodyStyle}"`:``}>${bodyHTML}</div></${tag}>${mkFooter(i+1,tot,personName)}</div>`;
+  }).join('');
+  function assignBlocks(blocks,l1,ln){
+    if(!blocks.length) return [[]];
+    const pages=[[]]; let pi=0,used=0,lim=l1;
+    blocks.forEach(b=>{
+      const bh=b.offsetHeight+10;
+      if(used+bh>lim&&pages[pi].length>0){pages.push([]);pi++;used=0;lim=ln;}
+      pages[pi].push(b.outerHTML); used+=bh;
+    });
+    return pages;
+  }
+}
+
+/* ════════════════════════════════════════
+   COVER LETTER BUILDER
+════════════════════════════════════════ */
+function buildCL(d) {
+  const sty=`--cl-color:${curColor};--cl-font:${curClFont}`;
+  if(!d.clJobTitle||!d.clCompany) {
+    return `<div class="cl-wrap cl-classic" style="${sty}"><div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:#bbb"><span style="font-size:48px">✉️</span><p style="font-size:14px;font-style:italic">Fill in the <strong>Cover Letter</strong> tab with job title and company to generate your letter</p></div></div>`;
+  }
+  const today=new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+  const phones=[d.phone1,d.phone2].filter(Boolean).join(' | ');
+  const senderParts=[d.email,phones,d.location].filter(Boolean);
+  const senderMeta=senderParts.join(' · ');
+  let salutation,toBlock;
+  if(d.clAddrType==='person'&&(d.clFirst||d.clLast)){
+    const rn=[d.clFirst,d.clLast].filter(Boolean).join(' ');
+    let lines=[`<strong>${rn}</strong>`];
+    if(d.clPersonTitle) lines.push(d.clPersonTitle);
+    if(d.clCompany) lines.push(d.clCompany);
+    if(d.clPostal) d.clPostal.split('\n').forEach(l=>{if(l.trim())lines.push(l.trim());});
+    if(d.clRecipientLoc) lines.push(d.clRecipientLoc);
+    toBlock=lines.join('<br>'); salutation=`Dear ${rn},`;
+  } else {
+    toBlock=`<strong>The Human Resource Manager</strong>${d.clCompany?'<br>'+d.clCompany:''}`; salutation='Dear Human Resource Manager,';
+  }
+  const skills=d.clSkills||d.jobTitle||'relevant skills';
+  const ld={student:'eager to apply fresh academic knowledge',entry:'with a strong foundation and track record',mid:'with a proven record of delivering results',senior:'with extensive expertise and leadership excellence'};
+  const levelText={student:'As a recent graduate, I bring fresh academic knowledge alongside a strong desire to apply what I have learned in a real-world setting.',entry:'In the early stages of my career, I have already demonstrated the ability to deliver quality results with efficiency and initiative.',mid:'Over the course of my career, I have developed a deep understanding of what it takes to deliver impactful results and complex challenges effectively.',senior:'Across many years of professional experience, I have led initiatives, mentored teams, and consistently delivered results that exceed expectations.'}[d.expLevel]||'I have developed solid expertise that makes me well-suited for this role.';
+  const achievement=d.clAchievement?`One achievement I am particularly proud of: ${d.clAchievement}. This reinforced my ability to perform under pressure and deliver outcomes with real value.`:`I am well known for working effectively within cross-functional teams, meeting ambitious deadlines, and consistently producing work of the highest quality.`;
+  const paras={
+    intro:`I am writing to express my genuine enthusiasm for the ${d.clJobTitle} position at ${d.clCompany}. With a strong background in ${skills} and a commitment to contributing to forward-thinking organisations, I am confident I would be a valuable addition to your team.`,
+    body:`${levelText} ${achievement}`,
+    close:`I am genuinely excited about the prospect of joining ${d.clCompany} and contributing to a team that values excellence. I would welcome the opportunity to discuss how my background aligns with your needs. Thank you sincerely for your time and consideration.`,
+  };
+  const orderedParas=clParaOrder.map(k=>paras[k]).filter(Boolean);
+  const parasHTML=orderedParas.map(p=>`<div class="cl-para">${p}</div>`).join('');
+  const bodyHTML=`<div class="cl-date">${today}</div><div class="cl-to-block">${toBlock}</div><div class="cl-subject">RE: Application for the Position of ${d.clJobTitle}</div><div class="cl-salutation">${salutation}</div>${parasHTML}<div class="cl-closing">Yours sincerely,</div><div class="cl-sig-space"></div><div class="cl-sig-name">${d.name}</div><div class="cl-sender-contact">${senderMeta}</div>`;
+  const t=curClTmpl;
+  if(t==='modern') return `<div class="cl-wrap cl-modern" style="${sty}"><div class="cl-stripe"></div><div class="cl-main"><div class="cl-sender-header"><div class="cl-sender-name">${d.name}</div><div class="cl-sender-meta">${senderMeta}</div></div>${bodyHTML}</div></div>`;
+  if(t==='minimal') return `<div class="cl-wrap cl-minimal" style="${sty}"><div class="cl-sender-header"><div class="cl-top-rule"></div><div class="cl-sender-name">${d.name}</div><div class="cl-sender-meta">${senderMeta}</div></div>${bodyHTML}</div>`;
+  if(t==='creative') return `<div class="cl-wrap cl-creative" style="${sty}"><div class="cl-header-block"><div class="cl-sender-name">${d.name}</div><div class="cl-sender-meta">${senderMeta}</div></div><div class="cl-body">${bodyHTML}</div></div>`;
+  if(t==='corporate') return `<div class="cl-wrap cl-corporate" style="${sty}"><div class="cl-accent-bar"></div><div class="cl-header-block"><div><div class="cl-sender-name">${d.name}</div><div class="cl-sender-meta">${senderMeta}</div></div><div class="cl-ref-block">${today}<br>RE: ${d.clJobTitle}</div></div><div class="cl-body">${bodyHTML}</div></div>`;
+  if(t==='executive') return `<div class="cl-wrap cl-executive" style="${sty}"><div class="cl-letterhead"><div class="cl-sender-name">${d.name}</div><div class="cl-sender-meta">${senderMeta}</div></div><div class="cl-body">${bodyHTML}</div></div>`;
+  return `<div class="cl-wrap cl-classic" style="${sty}">${bodyHTML}</div>`;
+}
+
+/* ════════════════════════════════════════
+   PREVIEW UPDATE + SCALE
+════════════════════════════════════════ */
+function updatePreview() {
+  const d=getData();
+  saveState(d);
+  document.getElementById('cvPreview').innerHTML=paginateCV(buildCV(d),d.showFooter);
+  document.getElementById('clPreview').innerHTML=buildCL(d);
+  updateATS();
+  scalePreview();
+}
+function scalePreview() {
+  const canvas = document.getElementById('previewCanvas');
+  const inner  = document.getElementById('previewInner');
+  const wrap   = document.getElementById('scaleWrap');
+  if (!canvas || !wrap || !inner) return;
+
+  // Available width inside the canvas (minus left+right padding = 40px)
+  const avail = canvas.clientWidth - 40;
+  const scale = Math.min(1, avail / 794);
+
+  // Apply scale - always from top center
+  wrap.style.transform = `scale(${scale})`;
+  wrap.style.transformOrigin = 'top center';
+
+  // Calculate the natural (unscaled) content height
+  const isCL = document.getElementById('cl-pane')?.style.display === 'block';
+  let naturalH;
+  if (isCL) {
+    const clEl = document.getElementById('clPreview')?.firstElementChild;
+    naturalH = clEl ? clEl.scrollHeight : 1123;
+  } else {
+    const pages = document.querySelectorAll('#cvPreview .cv-page');
+    naturalH = pages.length
+      ? pages.length * 1123 + (pages.length - 1) * 20
+      : 1123;
+  }
+
+  // The scaled visual height — this is what the outer container must be
+  const scaledH = naturalH * scale;
+
+  // Set the scale-wrap visual bounding box so the scroll container
+  // knows the correct total scroll height
+  wrap.style.height = naturalH + 'px';
+  wrap.style.width  = '794px';
+
+  // Set the inner container to exactly the scaled height so the
+  // scrollable canvas gets the right scrollHeight
+  inner.style.height = (scaledH + 56) + 'px'; // +56 = bottom padding buffer
+}
+window.addEventListener('resize', scalePreview);
+
+/* ════════════════════════════════════════
+   ATS SCORE
+════════════════════════════════════════ */
+function updateATS(){
+  const d=getData();
+  const checks=[];let s=0;
+  const C=(ok,msg)=>{checks.push({ok,msg});if(ok)s+=10;};
+  C(d.name&&d.name!=='Your Name','<strong>Name</strong> '+(d.name&&d.name!=='Your Name'?'present ✓':'missing'));
+  C(!!(d.email&&d.email.includes('@')),'<strong>Email</strong> '+(d.email&&d.email.includes('@')?'present ✓':'missing or invalid'));
+  C(!!(d.phone1||d.phone2),'<strong>Phone</strong> '+((d.phone1||d.phone2)?'present ✓':'missing'));
+  C(!!d.jobTitle,'<strong>Job Title</strong> '+(d.jobTitle?'present ✓':'missing — ATS needs a title'));
+  const sk=(d.skills||'').split(',').filter(s=>s.trim()).length;
+  C(sk>=4,`<strong>${sk} skill${sk!==1?'s':''}</strong> ${sk>=4?'listed ✓':'— ATS prefers 4+'}`);
+  const wc=(d.profileSummary||'').split(/\s+/).filter(Boolean).length;
+  C(wc>=30,`<strong>Summary</strong> ${wc>=30?wc+' words ✓':'too short ('+wc+'/30 words)'}`);
+  C(!!(d.expList?.length),'<strong>Experience</strong> '+((d.expList?.length)?d.expList.length+' entr'+(d.expList.length>1?'ies':'y')+' ✓':'empty — add a role'));
+  const total=Math.round(checks.filter(c=>c.ok).length/checks.length*100);
+  const ring=document.getElementById('atsRing');
+  const items=document.getElementById('atsItems');
+  if(!ring||!items)return;
+  ring.textContent=total;
+  ring.className='ats-ring '+(total>=75?'good':total>=45?'fair':'poor');
+  const sorted=[...checks].sort((a,b)=>a.ok-b.ok);
+  items.innerHTML=sorted.slice(0,5).map(c=>`<div class="ats-item"><span class="icon">${c.ok?'✅':'⚠️'}</span><span>${c.msg}</span></div>`).join('');
+}
+
+/* ════════════════════════════════════════
+   PREVIEW TAB SWITCHING
+════════════════════════════════════════ */
+function switchPreview(tab){
+  document.getElementById('cv-pane').style.display=tab==='cv'?'block':'none';
+  document.getElementById('cl-pane').style.display=tab==='cl'?'block':'none';
+  document.getElementById('ptCV').classList.toggle('active',tab==='cv');
+  document.getElementById('ptCL').classList.toggle('active',tab==='cl');
+  setTimeout(scalePreview,10);
+}
+
+/* ════════════════════════════════════════
+   DOWNLOAD MODAL
+════════════════════════════════════════ */
+const fsScales={cv:100,cl:100};
+function openModal(){
+  const d=getData();
+  document.getElementById('ewCV').innerHTML=paginateCV(buildCV(d),d.showFooter);
+  document.getElementById('ewCL').innerHTML=buildCL(d);
+  makeEditable(document.getElementById('ewCV'));
+  makeEditable(document.getElementById('ewCL'));
+  document.getElementById('dlModal').classList.add('open');
+  resetFsScales();
+  setTimeout(scaleModal,60);
+}
+function closeModal(){document.getElementById('dlModal').classList.remove('open');}
+function scaleModal(){
+  [['ewCV','eoCV'],['ewCL','eoCL']].forEach(([wid,oid])=>{
+    const w=document.getElementById(wid),o=document.getElementById(oid);
+    if(!w||!o)return;
+    const pane=w.closest('.modal-pane');
+    const avail=(pane?.clientWidth||700)-40;
+    const sc=Math.min(1,avail/794);
+    w.style.transform=`scale(${sc})`;w.style.transformOrigin='top left';
+    const h=w.scrollHeight;
+    o.style.width=(794*sc)+'px';o.style.height=(h*sc)+'px';
+  });
+}
+function switchModalTab(t,btn){
+  document.querySelectorAll('.modal-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.modal-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('mp'+t.toUpperCase()).classList.add('active');
+  document.getElementById('mfCV').style.display=t==='cv'?'flex':'none';
+  document.getElementById('mfCL').style.display=t==='cl'?'flex':'none';
+  setTimeout(scaleModal,20);
+}
+function makeEditable(container){
+  container.querySelectorAll('.cv-name,.cv-role,.cv-contact,.summary-txt,.exp-role,.exp-co,.exp-desc,.edu-deg,.edu-school,.s-title,.ms-title,.ss-title,.cv-contact-i,.cv-bullet-list li,.cl-para,.cl-subject,.cl-salutation,.cl-closing,.cl-sig-name,.cl-sender-contact,.cl-date,.cl-to-block').forEach(el=>{el.contentEditable='true';el.spellcheck=false;});
+}
+function resetFsScales(){
+  ['cv','cl'].forEach(p=>{
+    fsScales[p]=100;
+    const r=document.getElementById('fsRange'+p.toUpperCase());if(r)r.value=100;
+    const l=document.getElementById('fsPct'+p.toUpperCase());if(l)l.textContent='100%';
+    const w=document.getElementById('ew'+p.toUpperCase());
+    if(w)w.querySelectorAll('[data-ofz]').forEach(el=>{el.removeAttribute('data-ofz');el.style.fontSize='';});
+  });
+}
+function applyFontScale(p,v){
+  v=parseInt(v);fsScales[p]=v;
+  const r=document.getElementById('fsRange'+p.toUpperCase());if(r)r.value=v;
+  const l=document.getElementById('fsPct'+p.toUpperCase());if(l)l.textContent=v+'%';
+  const w=document.getElementById('ew'+p.toUpperCase());if(!w)return;
+  const f=v/100;
+  w.querySelectorAll('*').forEach(el=>{
+    const cs=window.getComputedStyle(el);
+    if(!el.dataset.ofz){const px=parseFloat(cs.fontSize);if(px>0)el.dataset.ofz=px;}
+    const base=parseFloat(el.dataset.ofz||cs.fontSize);
+    if(base>0)el.style.fontSize=(base*f)+'px';
+  });
+}
+
+/* ════════════════════════════════════════
+   PDF EXPORT
+════════════════════════════════════════ */
+async function dlFromModal(which){
+  const d=getData();
+  const name=(d.name||'CV').replace(/\s+/g,'_');
+  if(which==='cv'||which==='both') await exportPDF(document.getElementById('ewCV'),`${name}_CV.pdf`,'dl-btn-cv');
+  if(which==='cl'||which==='both') setTimeout(async()=>await exportPDF(document.getElementById('ewCL'),`${name}_CoverLetter.pdf`,'dl-btn-cl'),which==='both'?1800:0);
+}
+async function exportPDF(sourceWrap,filename,btnId){
+  const btn=document.getElementById(btnId);
+  const origHTML=btn?btn.innerHTML:'';
+  if(btn){btn.innerHTML='⏳ Generating…';btn.disabled=true;}
+  try{
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({unit:'px',format:[794,1123],orientation:'portrait',compress:true,hotfixes:['px_scaling']});
+    const pages=sourceWrap.querySelectorAll('.cv-page');
+    const items=pages.length?Array.from(pages):[sourceWrap.querySelector('.cl-wrap')||sourceWrap.firstElementChild||sourceWrap];
+    for(let i=0;i<items.length;i++){
+      const container=document.createElement('div');
+      container.style.cssText='position:fixed;left:0;top:0;width:794px;height:1123px;background:#fff;overflow:hidden;z-index:-9999;opacity:0.01;pointer-events:none;';
+      const clone=items[i].cloneNode(true);
+      clone.style.cssText='width:794px;height:1123px;box-shadow:none;border-radius:0;margin:0;overflow:hidden;';
+      clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+      // Fix photos
+      await Promise.all(Array.from(clone.querySelectorAll('.cv-avatar img,.photo-circle img')).map(img=>{
+        if(!img.src)return Promise.resolve();
+        return new Promise(res=>{
+          const draw=src=>{
+            const av=img.closest('.cv-avatar');
+            const sz=(av?.offsetWidth||80);
+            const cvs=document.createElement('canvas');cvs.width=sz*2;cvs.height=sz*2;
+            const ctx=cvs.getContext('2d');ctx.beginPath();ctx.arc(sz,sz,sz,0,Math.PI*2);ctx.closePath();ctx.clip();
+            try{ctx.drawImage(src,0,0,sz*2,sz*2);}catch(e){}
+            cvs.style.cssText=`width:${sz}px;height:${sz}px;border-radius:50%;display:block;`;
+            img.replaceWith(cvs);res();
+          };
+          if(img.complete&&img.naturalWidth){draw(img);}
+          else{const t=new Image();t.crossOrigin='anonymous';t.onload=()=>draw(t);t.onerror=()=>res();t.src=img.src;}
+        });
+      }));
+      container.appendChild(clone);document.body.appendChild(container);
+      await new Promise(r=>setTimeout(r,80));
+      const canvas=await html2canvas(clone,{scale:2,useCORS:true,allowTaint:true,logging:false,width:794,height:1123,windowWidth:794,backgroundColor:'#ffffff',imageTimeout:20000});
+      document.body.removeChild(container);
+      if(i>0)pdf.addPage([794,1123],'portrait');
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.97),'JPEG',0,0,794,1123,'','FAST');
+    }
+    pdf.save(filename);
+  }catch(err){console.error(err);alert('PDF generation failed: '+err.message);}
+  finally{if(btn){btn.innerHTML=origHTML;btn.disabled=false;}}
+}
+
+/* ════════════════════════════════════════
+   DOCX EXPORT
+════════════════════════════════════════ */
+async function downloadDocx(){
+  if(typeof JSZip==='undefined'){alert('JSZip not loaded. Check internet connection.');return;}
+  const d=getData();const pn=d.name||'Your Name';const acc=(curColor||'#2c3e50').replace('#','');
+  const X=t=>(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const hp=pt=>Math.round(pt*20);
+  function R(text,{b,i,sz=10,col,font}={}){let rpr=`<w:sz w:val="${hp(sz)}"/><w:szCs w:val="${hp(sz)}"/>`;if(b)rpr+='<w:b/>';if(i)rpr+='<w:i/>';if(col)rpr+=`<w:color w:val="${col.replace('#','')}"/>`;if(font)rpr+=`<w:rFonts w:ascii="${font}" w:hAnsi="${font}"/>`;const chunks=X(text).split('\\n');const inner=chunks.map((ch,k)=>(k?'<w:br/>':'')+`<w:t xml:space="preserve">${ch}</w:t>`).join('');return `<w:r><w:rPr>${rpr}</w:rPr>${inner}</w:r>`;}
+  function P(runs,{jc,bef=0,aft=40}={}){let ppr=`<w:spacing w:before="${bef}" w:after="${aft}"/>`;if(jc)ppr+=`<w:jc w:val="${jc}"/>`;return `<w:p><w:pPr>${ppr}</w:pPr>${runs}</w:p>`;}
+  const HR=`<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="${acc}"/></w:pBdr><w:spacing w:before="0" w:after="60"/></w:pPr></w:p>`;
+  function SEC(t){return P(R(t.toUpperCase(),{b:true,sz:8.5,col:'#'+acc}),{bef:120,aft:0})+HR;}
+  function BUL(t){return `<w:p><w:pPr><w:ind w:left="280" w:hanging="180"/><w:spacing w:before="0" w:after="30"/></w:pPr><w:r><w:rPr><w:sz w:val="${hp(9)}"/></w:rPr><w:t>• </w:t></w:r>${R(t,{sz:9})}</w:p>`;}
+  const body=[];
+  body.push(P(R(pn,{b:true,sz:18,col:'#'+acc,font:'Calibri'}),{jc:'center',bef:0,aft:30}));
+  if(d.jobTitle)body.push(P(R(d.jobTitle,{sz:10,col:'555555'}),{jc:'center',bef:0,aft:20}));
+  const cp=[d.postalAddress,d.email,d.phone1,d.phone2,d.location].filter(Boolean);
+  if(cp.length)body.push(P(R(cp.join('  |  '),{sz:8.5,col:'666666'}),{jc:'center',bef:0,aft:0}));
+  body.push(HR);
+  if(d.profileSummary){body.push(SEC('Profile Summary'));body.push(P(R(d.profileSummary,{sz:9.5,col:'333333'}),{bef:0,aft:80}));}
+  if(d.showSkills&&d.skills){body.push(SEC('Skills'));d.skills.split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>body.push(BUL(s)));body.push(P('',{bef:0,aft:40}));}
+  if(d.showExp&&d.expList?.length){body.push(SEC('Work Experience'));d.expList.forEach(exp=>{const period=[exp.start,exp.end].filter(Boolean).join(' – ');body.push(`<w:p><w:pPr><w:spacing w:before="80" w:after="20"/></w:pPr>${R(exp.role||'',{b:true,sz:10})}<w:r><w:rPr><w:sz w:val="${hp(9.5)}"/></w:rPr><w:t xml:space="preserve"> — ${X(exp.company||'')}</w:t></w:r>${period?`<w:r><w:rPr><w:sz w:val="${hp(8.5)}"/><w:i/><w:color w:val="888888"/></w:rPr><w:t xml:space="preserve">  ${X(period)}</w:t></w:r>`:''}</w:p>`);if(exp.desc)exp.desc.split('\n').filter(l=>l.trim()).forEach(l=>body.push(BUL(l)));body.push(P('',{bef:0,aft:30}));});}
+  if(d.showEdu&&d.eduList?.length){body.push(SEC('Education'));d.eduList.forEach(edu=>{const period=[edu.start,edu.end].filter(Boolean).join(' – ');body.push(P(R(edu.degree||'',{b:true,sz:10}),{bef:80,aft:20}));body.push(P(R(edu.school||'',{sz:9,col:'555555'}),{bef:0,aft:40}));});}
+  if(d.showHobbies&&d.hobbies){body.push(SEC('Hobbies & Interests'));d.hobbies.split('\n').map(s=>s.trim()).filter(Boolean).forEach(h=>body.push(BUL(h)));body.push(P('',{bef:0,aft:40}));}
+  if(d.showRefs&&d.refList?.length){body.push(SEC('References'));d.refList.forEach(ref=>{body.push(P(R(ref.name||'',{b:true,sz:9.5}),{bef:60,aft:10}));if(ref.inst)body.push(P(R(ref.inst,{sz:9,col:'555555'}),{bef:0,aft:10}));const rc=[ref.email,ref.phone].filter(Boolean).join('  |  ');if(rc)body.push(P(R(rc,{sz:8.5,col:'888888'}),{bef:0,aft:30}));});}
+  const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="900" w:bottom="720" w:left="900" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="200"/><w:szCs w:val="200"/><w:color w:val="222222"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+  const settXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`;
+  const relsXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/></Relationships>`;
+  const pkgRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const ctypes=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>`;
+  const opt={compression:'DEFLATE',compressionOptions:{level:6}};
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml',ctypes,opt);zip.file('_rels/.rels',pkgRels,opt);zip.file('word/document.xml',docXml,opt);zip.file('word/styles.xml',stylesXml,opt);zip.file('word/settings.xml',settXml,opt);zip.file('word/_rels/document.xml.rels',relsXml,opt);
+  const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${pn.replace(/\s+/g,'_')}_CV.docx`;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+/* ════════════════════════════════════════
+   PLAIN TEXT
+════════════════════════════════════════ */
+function genTxt(mode='standard'){
+  const d=getData();const D='—'.repeat(50);const lines=[];
+  lines.push(d.name||'Your Name');if(d.jobTitle)lines.push(d.jobTitle);
+  const cp=[d.email,d.phone1,d.phone2,d.location].filter(Boolean);if(cp.length)lines.push(cp.join(' | '));if(d.postalAddress)lines.push(d.postalAddress);
+  if(d.profileSummary){lines.push('');if(mode!=='linkedin')lines.push(D);lines.push(mode==='linkedin'?'About':'PROFILE SUMMARY');if(mode!=='linkedin')lines.push(D);lines.push(d.profileSummary);}
+  if(d.showSkills&&d.skills){lines.push('');if(mode!=='linkedin')lines.push(D);lines.push(mode==='linkedin'?'Skills':'SKILLS');if(mode!=='linkedin')lines.push(D);const sk=d.skills.split(',').map(s=>s.trim()).filter(Boolean);if(mode==='linkedin')lines.push(sk.join(' • '));else sk.forEach(s=>lines.push('• '+s));}
+  if(d.showExp&&d.expList?.length){lines.push('');if(mode!=='linkedin')lines.push(D);lines.push(mode==='linkedin'?'Experience':'WORK EXPERIENCE');if(mode!=='linkedin')lines.push(D);d.expList.forEach(e=>{const p=[e.start,e.end].filter(Boolean).join(' – ');lines.push(e.role+(e.company?' at '+e.company:'')+(p?' ('+p+')':''));if(e.desc)e.desc.split('\n').filter(l=>l.trim()).forEach(l=>lines.push('  '+l.trim()));lines.push('');});}
+  if(d.showEdu&&d.eduList?.length){lines.push('');if(mode!=='linkedin')lines.push(D);lines.push(mode==='linkedin'?'Education':'EDUCATION');if(mode!=='linkedin')lines.push(D);d.eduList.forEach(e=>{const y=[e.start,e.end].filter(Boolean).join(' – ');lines.push(e.degree+(e.school?' — '+e.school:'')+(y?' ('+y+')':''));});}
+  if(d.showHobbies&&d.hobbies){lines.push('');if(mode!=='linkedin')lines.push(D);lines.push(mode==='linkedin'?'Interests':'HOBBIES & INTERESTS');if(mode!=='linkedin')lines.push(D);d.hobbies.split(/[\n,]+/).filter(h=>h.trim()).forEach(h=>lines.push('• '+h.trim()));}
+  document.getElementById('txt-out').value=lines.join('\n').replace(/\n{3,}/g,'\n\n');
+}
+function openTxtModal(){genTxt('standard');document.getElementById('txtModal').classList.add('open');}
+function closeTxtModal(){document.getElementById('txtModal').classList.remove('open');}
+function copyTxt(){navigator.clipboard.writeText(document.getElementById('txt-out').value).then(()=>{const b=event.target;const o=b.textContent;b.textContent='✅ Copied!';setTimeout(()=>b.textContent=o,2000)}).catch(()=>{const ta=document.getElementById('txt-out');ta.select();document.execCommand('copy');});}
+function dlTxt(){const d=getData();const text=document.getElementById('txt-out').value;const blob=new Blob([text],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(d.name||'CV').replace(/\s+/g,'_')+'_CV.txt';a.click();URL.revokeObjectURL(a.href);}
+
+/* ════════════════════════════════════════
+   CL PARA DRAG REORDER
+════════════════════════════════════════ */
+function initClDrag(){
+  const cont=document.getElementById('clParaList');if(!cont)return;
+  let drag=null;
+  cont.addEventListener('dragstart',e=>{drag=e.target.closest('.cl-para-item');if(drag)setTimeout(()=>drag.style.opacity='.4',0);});
+  cont.addEventListener('dragend',e=>{if(drag)drag.style.opacity='';drag=null;clParaOrder=Array.from(cont.querySelectorAll('.cl-para-item')).map(r=>r.dataset.para);cont.querySelectorAll('.cl-para-item').forEach((r,i)=>{const n=r.querySelector('.cl-para-num');if(n)n.textContent='P'+(i+1);});updatePreview();});
+  cont.addEventListener('dragover',e=>{e.preventDefault();if(!drag)return;const after=getAfter(cont,e.clientY);after?cont.insertBefore(drag,after):cont.appendChild(drag);});
+}
+function getAfter(cont,y){return [...cont.querySelectorAll('.cl-para-item:not([style*="opacity: 0.4"])')].reduce((closest,el)=>{const box=el.getBoundingClientRect();const off=y-box.top-box.height/2;return off<0&&off>closest.off?{off,el}:closest;},{off:Number.NEGATIVE_INFINITY}).el;}
+
+/* ════════════════════════════════════════
+   THEME TOGGLE (light/dark UI)
+════════════════════════════════════════ */
+function toggleDarkPref(){
+  isLight=!isLight;
+  const r=document.documentElement.style;
+  if(!isLight){
+    // ── DARK MODE ──
+    r.setProperty('--bg','#0d0f14');
+    r.setProperty('--bg2','#12151c');
+    r.setProperty('--bg3','#1a1e28');
+    r.setProperty('--surface','#1e2330');
+    r.setProperty('--surface2','#252a38');
+    r.setProperty('--surface3','#2e3447');
+    r.setProperty('--border','rgba(255,255,255,0.07)');
+    r.setProperty('--border2','rgba(255,255,255,0.12)');
+    r.setProperty('--text','#f0f2f7');
+    r.setProperty('--text2','#a0a8c0');
+    r.setProperty('--text3','#636b80');
+    r.setProperty('--accent','#6b86ff');
+    r.setProperty('--accent2','#8fa0ff');
+    r.setProperty('--accent-glow','rgba(107,134,255,0.25)');
+    // Hardcoded element overrides
+    const tn=document.querySelector('.topnav');if(tn){tn.style.background='';tn.style.boxShadow='';}
+    const sn=document.querySelector('.sidenav');if(sn)sn.style.background='#12151c';
+    const mp=document.querySelector('.mid-panel');if(mp)mp.style.background='#12151c';
+    const pc=document.querySelector('.preview-canvas');if(pc){pc.style.background='#0d0f14';pc.style.backgroundImage='none';}
+    const pt=document.querySelector('.preview-topbar');if(pt)pt.style.background='#12151c';
+    const mb=document.querySelector('.modal-box');if(mb)mb.style.background='#12151c';
+    const mh=document.querySelector('.modal-head');if(mh)mh.style.background='linear-gradient(135deg,#1a1e28,#1e2330)';
+    const mtabs=document.querySelector('.modal-tabs');if(mtabs)mtabs.style.background='#0d0f14';
+    const mfoot=document.querySelector('.modal-foot');if(mfoot)mfoot.style.background='#0d0f14';
+    const tb=document.querySelector('.txt-box');if(tb)tb.style.background='#12151c';
+    const th=document.querySelector('.txt-head');if(th)th.style.background='linear-gradient(135deg,#1a1e28,#1e2330)';
+    const mf=document.querySelector('.modal-foot');if(mf)mf.style.background='#0d0f14';
+    const ic=document.getElementById('themeIcon');if(ic)ic.textContent='☀️';
+    const lb=document.getElementById('themeLabel');if(lb)lb.textContent='Light';
+  } else {
+    // ── LIGHT MODE ──
+    r.setProperty('--bg','#f4f6fb');
+    r.setProperty('--bg2','#ffffff');
+    r.setProperty('--bg3','#eef1f8');
+    r.setProperty('--surface','#f9fafb');
+    r.setProperty('--surface2','#f0f3fb');
+    r.setProperty('--surface3','#e5e9f5');
+    r.setProperty('--border','#e2e6f0');
+    r.setProperty('--border2','#c8d0e0');
+    r.setProperty('--text','#111827');
+    r.setProperty('--text2','#374151');
+    r.setProperty('--text3','#6b7280');
+    r.setProperty('--accent','#4f6ef7');
+    r.setProperty('--accent2','#3b55e6');
+    r.setProperty('--accent-glow','rgba(79,110,247,0.18)');
+    // Restore hardcoded elements
+    const tn=document.querySelector('.topnav');if(tn){tn.style.background='';tn.style.boxShadow='';}
+    const sn=document.querySelector('.sidenav');if(sn)sn.style.background='#ffffff';
+    const mp=document.querySelector('.mid-panel');if(mp)mp.style.background='#ffffff';
+    const pc=document.querySelector('.preview-canvas');if(pc){pc.style.background='#e8ecf5';pc.style.backgroundImage='';}
+    const pt=document.querySelector('.preview-topbar');if(pt)pt.style.background='#ffffff';
+    const mb=document.querySelector('.modal-box');if(mb)mb.style.background='#ffffff';
+    const mh=document.querySelector('.modal-head');if(mh)mh.style.background='linear-gradient(135deg,#f8f9ff,#f0f3fb)';
+    const mtabs=document.querySelector('.modal-tabs');if(mtabs)mtabs.style.background='#ffffff';
+    const mfoot=document.querySelector('.modal-foot');if(mfoot)mfoot.style.background='#f9fafb';
+    const tb=document.querySelector('.txt-box');if(tb)tb.style.background='#ffffff';
+    const th=document.querySelector('.txt-head');if(th)th.style.background='linear-gradient(135deg,#f8f9ff,#f0f3fb)';
+    const ic=document.getElementById('themeIcon');if(ic)ic.textContent='🌙';
+    const lb=document.getElementById('themeLabel');if(lb)lb.textContent='Dark';
+  }
+  try{localStorage.setItem('draftly_dark',!isLight?'1':'0');}catch(e){}
+}
+
+/* ════════════════════════════════════════
+   SAVE / LOAD
+════════════════════════════════════════ */
+function saveState(d){
+  // Only persist if user has actually entered something meaningful
+  const hasData = (d.name && d.name !== 'Your Name') ||
+    (d.email && d.email !== 'email@example.com') ||
+    d.jobTitle || d.skills || d.profileSummary ||
+    (d.eduList && d.eduList.length > 0) ||
+    (d.expList && d.expList.length > 0);
+  if(!hasData) return;
+  try{localStorage.setItem('draftly_v3',JSON.stringify({...d,eduList:eduList,expList:expList,refList:refList,eduCtr,expCtr,refCtr,curTmpl,curColor,curFont,curClFont,curClTmpl,clParaOrder,photoURL,summaryLocked}));}catch(e){}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem('draftly_v3');if(!raw)return;
+    const s=JSON.parse(raw);
+    const sv=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined&&val!=='')el.value=val;};
+    sv('fullName',s.name!=='Your Name'?s.name:'');sv('email',s.email!=='email@example.com'?s.email:'');
+    sv('phone1',s.phone1);sv('phone2',s.phone2);sv('location',s.location);sv('postalAddress',s.postalAddress);
+    sv('jobTitle',s.jobTitle);sv('skills',s.skills);sv('hobbies',s.hobbies);
+    if(s.expLevel)document.getElementById('expLevel').value=s.expLevel;
+    if(s.profileSummary&&s.profileSummary!==''){document.getElementById('profileSummary').value=s.profileSummary;if(s.summaryLocked)summaryLocked=true;}
+    sv('clJobTitle',s.clJobTitle);sv('clCompany',s.clCompany);sv('clSkills',s.clSkills);sv('clAchievement',s.clAchievement);
+    if(s.clAddrType){document.getElementById('clAddrType').value=s.clAddrType;if(s.clAddrType==='person')document.getElementById('clPersonFields').style.display='block';}
+    sv('clFirst',s.clFirst);sv('clLast',s.clLast);sv('clPersonTitle',s.clPersonTitle);sv('clPostal',s.clPostal);sv('clRecipientLoc',s.clRecipientLoc);
+    ['togSkills','togEdu','togExp','togHobbies','togRefs','togFooter'].forEach((id,i)=>{const key=['showSkills','showEdu','showExp','showHobbies','showRefs','showFooter'][i];if(s[key]!==undefined)document.getElementById(id).checked=s[key];});
+    if(s.curTmpl){curTmpl=s.curTmpl;document.querySelectorAll('.tmpl-card').forEach((c,i)=>{const names=['classic','modern','professional','creative','executive','minimal','tech','corporate','sidebar','bold','elegant','academic','magazine','infographic'];c.classList.toggle('active',names[i]===s.curTmpl);});}
+    if(s.curColor){curColor=s.curColor;document.getElementById('hexNative').value=s.curColor;document.getElementById('hexText').value=s.curColor;document.querySelectorAll('.swatch').forEach(sw=>{sw.classList.toggle('active',sw.style.background===s.curColor||sw.getAttribute('style')?.includes(s.curColor));});}
+    if(s.curFont){curFont=s.curFont;document.querySelectorAll('#fontGrid .font-card').forEach(c=>{c.classList.toggle('active',c.dataset.font===s.curFont);});}
+    if(s.curClFont){curClFont=s.curClFont;document.querySelectorAll('#clFontGrid .font-card').forEach(c=>{c.classList.toggle('active',c.dataset.clfont===s.curClFont);});}
+    if(s.curClTmpl){curClTmpl=s.curClTmpl;document.querySelectorAll('.cl-tmpl-card').forEach(c=>{const nm=c.querySelector('.cl-tmpl-name')?.textContent?.trim().toLowerCase();c.classList.toggle('active',nm===s.curClTmpl);});}
+    if(s.clParaOrder?.length===3){clParaOrder=s.clParaOrder;const cont=document.getElementById('clParaList');if(cont){const rows=Array.from(cont.querySelectorAll('.cl-para-item'));s.clParaOrder.forEach((k,i)=>{const row=rows.find(r=>r.dataset.para===k);if(row){cont.appendChild(row);const n=row.querySelector('.cl-para-num');if(n)n.textContent='P'+(i+1);}});}}
+    if(s.photoURL){photoURL=s.photoURL;const img=document.getElementById('photoImg');const em=document.getElementById('photoEmoji');if(img){img.src=s.photoURL;img.style.display='block';if(em)em.style.display='none';}}
+    if(s.eduList?.length){document.getElementById('edu-list').innerHTML='';eduList=[];eduCtr=0;s.eduList.forEach(e=>addEdu(e));}
+    if(s.expList?.length){document.getElementById('exp-list').innerHTML='';expList=[];expCtr=0;s.expList.forEach(e=>addExp(e));}
+    if(s.refList?.length){document.getElementById('ref-list').innerHTML='';refList=[];refCtr=0;s.refList.forEach(r=>addRef(r));}
+  }catch(e){console.error('Load state error',e);}
+}
+
+function clearAll(){
+  if(!confirm('Reset all data and start fresh?'))return;
+  try{
+    localStorage.removeItem('draftly_v3');
+    localStorage.removeItem('draftly_seen');
+  }catch(e){}
+  location.reload();
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded',()=>{
+  // Restore dark mode preference (applies to homepage too)
+  try{
+    if(localStorage.getItem('draftly_dark')==='1'){
+      isLight=true;
+      toggleDarkPref();
+    }
+  }catch(e){}
+
+  // Set up modal close handlers
+  document.getElementById('dlModal')?.addEventListener('click',e=>{if(e.target===document.getElementById('dlModal'))closeModal();});
+  document.getElementById('txtModal')?.addEventListener('click',e=>{if(e.target===document.getElementById('txtModal'))closeTxtModal();});
+
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(()=>scaleModal());
+    const mb=document.querySelector('.modal-body');if(mb)ro.observe(mb);
+  }
+
+  // Skip homepage only if user has BOTH seen it AND has real saved CV data
+  // This prevents the homepage from being permanently skipped with no CV data
+  try{
+    const hasSeen = localStorage.getItem('draftly_seen')==='1';
+    const hasData = localStorage.getItem('draftly_v3') !== null;
+    if(hasSeen && hasData){
+      _launchApp(false);
+    } else {
+      // Clear stale seen flag if no CV data exists
+      localStorage.removeItem('draftly_seen');
+    }
+  }catch(e){}
+});
+</script>
+</body>
+</html>
