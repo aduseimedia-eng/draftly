@@ -399,7 +399,8 @@ a{color:inherit;text-decoration:none}
   border-radius:var(--radius);padding:14px;margin-bottom:14px;
 }
 .ats-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.ats-label{font-size:12px;font-weight:700;color:var(--text)}
+.ats-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text)}
+.ats-label svg,.cl-section-heading svg{width:15px;height:15px;color:var(--accent2);stroke-width:2}
 .ats-ring{
   width:48px;height:48px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
@@ -422,6 +423,7 @@ a{color:inherit;text-decoration:none}
 }
 .cl-para-item:active{cursor:grabbing}
 .cl-para-item span{flex:1;font-size:12px;font-weight:500;color:var(--text2)}
+.cl-para-item .drag-handle{display:grid;place-items:center;flex:0;color:var(--text3);cursor:grab}.cl-para-item .drag-handle svg{width:14px;height:14px}
 .cl-para-num{font-size:10px;font-weight:700;color:var(--text3);background:var(--surface3);padding:2px 7px;border-radius:4px}
 
 /* CL template mini grid */
@@ -1903,16 +1905,16 @@ body.on-homepage .app-wrapper{display:none !important}
     <div class="tab-section" id="ts-cover">
       <!-- ATS -->
       <div class="ats-box">
-        <div class="ats-top"><span class="ats-label">📊 ATS Score</span><div class="ats-ring poor" id="atsRing">0</div></div>
+        <div class="ats-top"><span class="ats-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/><path d="M2 19h21"/></svg>ATS Score</span><div class="ats-ring poor" id="atsRing">0</div></div>
         <div class="ats-items" id="atsItems"></div>
-        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;font-size:11px" onclick="switchNav('personal',document.getElementById('nbtn-personal'))">✏️ Improve CV</button>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="switchNav('personal',document.getElementById('nbtn-personal'))"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Improve CV</button>
       </div>
       <!-- Para order -->
       <div class="section-label">Paragraph Order <span style="font-size:10px;font-weight:400;color:var(--text3);text-transform:none">drag to reorder</span></div>
       <div class="cl-para-list" id="clParaList">
-        <div class="cl-para-item" draggable="true" data-para="intro"><span class="drag-handle">⠿</span><span>Opening — Who you are &amp; why you're applying</span><span class="cl-para-num">P1</span></div>
-        <div class="cl-para-item" draggable="true" data-para="body"><span class="drag-handle">⠿</span><span>Body — Experience, skills &amp; achievement</span><span class="cl-para-num">P2</span></div>
-        <div class="cl-para-item" draggable="true" data-para="close"><span class="drag-handle">⠿</span><span>Closing — Call to action &amp; sign-off</span><span class="cl-para-num">P3</span></div>
+        <div class="cl-para-item" draggable="true" data-para="intro"><span class="drag-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/><circle cx="15" cy="18" r="1" fill="currentColor"/></svg></span><span>Opening — Who you are &amp; why you're applying</span><span class="cl-para-num">P1</span></div>
+        <div class="cl-para-item" draggable="true" data-para="body"><span class="drag-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/><circle cx="15" cy="18" r="1" fill="currentColor"/></svg></span><span>Body — Experience, skills &amp; achievement</span><span class="cl-para-num">P2</span></div>
+        <div class="cl-para-item" draggable="true" data-para="close"><span class="drag-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/><circle cx="15" cy="18" r="1" fill="currentColor"/></svg></span><span>Closing — Call to action &amp; sign-off</span><span class="cl-para-num">P3</span></div>
       </div>
       <!-- CL details -->
       <div class="section-label">Cover Letter Details</div>
@@ -2002,7 +2004,8 @@ body.on-homepage .app-wrapper{display:none !important}
       </div>
       <div class="section-label">Cover Letter Font</div>
       <div class="font-grid" id="clFontGrid">
-        <div class="font-card active" onclick="selClFont('Carlito, sans-serif',this)" data-clfont="Carlito, sans-serif"><div class="fn">Calibri</div><div class="fs" style="font-family:'Carlito',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card active" onclick="selClFont('Inter, sans-serif',this)" data-clfont="Inter, sans-serif"><div class="fn">Inter</div><div class="fs" style="font-family:'Inter',sans-serif">Aa Bb Cc</div></div>
+        <div class="font-card" onclick="selClFont('Carlito, sans-serif',this)" data-clfont="Carlito, sans-serif"><div class="fn">Calibri</div><div class="fs" style="font-family:'Carlito',sans-serif">Aa Bb Cc</div></div>
         <div class="font-card" onclick="selClFont('Arial, Helvetica, sans-serif',this)" data-clfont="Arial, Helvetica, sans-serif"><div class="fn">Arial</div><div class="fs" style="font-family:Arial,sans-serif">Aa Bb Cc</div></div>
         <div class="font-card" onclick="selClFont('Georgia, serif',this)" data-clfont="Georgia, serif"><div class="fn">Georgia</div><div class="fs" style="font-family:Georgia,serif">Aa Bb Cc</div></div>
         <div class="font-card" onclick="selClFont('Times New Roman, serif',this)" data-clfont="Times New Roman, serif"><div class="fn">Times New Roman</div><div class="fs" style="font-family:'Times New Roman',serif">Aa Bb Cc</div></div>
@@ -2157,7 +2160,7 @@ function startApp() {
 let curTmpl = 'classic';
 let curColor = '#2c3e50';
 let curFont  = 'Libre Baskerville, serif';
-let curClFont = 'Carlito, sans-serif';
+let curClFont = 'Inter, sans-serif';
 let curClTmpl = 'classic';
 let clParaOrder = ['intro','body','close'];
 let summaryLocked = false;
