@@ -411,7 +411,8 @@ a{color:inherit;text-decoration:none}
 .ats-ring.good{background:linear-gradient(135deg,#10b981,#059669)}
 .ats-items{display:flex;flex-direction:column;gap:5px}
 .ats-item{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;color:var(--text2);line-height:1.4}
-.ats-item .icon{flex-shrink:0;font-size:12px;margin-top:1px}
+.ats-item .icon{display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.ats-item .icon svg{width:14px;height:14px}.ats-item .icon.ok{color:#10b981}.ats-item .icon.warn{color:#f59e0b}
 
 /* CL para drag */
 .cl-para-list{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
@@ -2829,15 +2830,15 @@ function updateATS(){
   const d=getData();
   const checks=[];let s=0;
   const C=(ok,msg)=>{checks.push({ok,msg});if(ok)s+=10;};
-  C(d.name&&d.name!=='Your Name','<strong>Name</strong> '+(d.name&&d.name!=='Your Name'?'present ✓':'missing'));
-  C(!!(d.email&&d.email.includes('@')),'<strong>Email</strong> '+(d.email&&d.email.includes('@')?'present ✓':'missing or invalid'));
-  C(!!(d.phone1||d.phone2),'<strong>Phone</strong> '+((d.phone1||d.phone2)?'present ✓':'missing'));
+  C(d.name&&d.name!=='Your Name','<strong>Name</strong> '+(d.name&&d.name!=='Your Name'?'present':'missing'));
+  C(!!(d.email&&d.email.includes('@')),'<strong>Email</strong> '+(d.email&&d.email.includes('@')?'present':'missing or invalid'));
+  C(!!(d.phone1||d.phone2),'<strong>Phone</strong> '+((d.phone1||d.phone2)?'present':'missing'));
   C(!!d.jobTitle,'<strong>Job Title</strong> '+(d.jobTitle?'present ✓':'missing — ATS needs a title'));
   const sk=(d.skills||'').split(',').filter(s=>s.trim()).length;
-  C(sk>=4,`<strong>${sk} skill${sk!==1?'s':''}</strong> ${sk>=4?'listed ✓':'— ATS prefers 4+'}`);
+  C(sk>=4,`<strong>${sk} skill${sk!==1?'s':''}</strong> ${sk>=4?'listed':'— ATS prefers 4+'}`);
   const wc=(d.profileSummary||'').split(/\s+/).filter(Boolean).length;
-  C(wc>=30,`<strong>Summary</strong> ${wc>=30?wc+' words ✓':'too short ('+wc+'/30 words)'}`);
-  C(!!(d.expList?.length),'<strong>Experience</strong> '+((d.expList?.length)?d.expList.length+' entr'+(d.expList.length>1?'ies':'y')+' ✓':'empty — add a role'));
+  C(wc>=30,`<strong>Summary</strong> ${wc>=30?wc+' words':'too short ('+wc+'/30 words)'}`);
+  C(!!(d.expList?.length),'<strong>Experience</strong> '+((d.expList?.length)?d.expList.length+' entr'+(d.expList.length>1?'ies':'y'):'empty — add a role'));
   const total=Math.round(checks.filter(c=>c.ok).length/checks.length*100);
   const ring=document.getElementById('atsRing');
   const items=document.getElementById('atsItems');
@@ -2845,7 +2846,9 @@ function updateATS(){
   ring.textContent=total;
   ring.className='ats-ring '+(total>=75?'good':total>=45?'fair':'poor');
   const sorted=[...checks].sort((a,b)=>a.ok-b.ok);
-  items.innerHTML=sorted.slice(0,5).map(c=>`<div class="ats-item"><span class="icon">${c.ok?'✅':'⚠️'}</span><span>${c.msg}</span></div>`).join('');
+  const atsOkIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg>';
+  const atsWarnIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>';
+  items.innerHTML=sorted.slice(0,5).map(c=>`<div class="ats-item"><span class="icon ${c.ok?'ok':'warn'}">${c.ok?atsOkIcon:atsWarnIcon}</span><span>${c.msg}</span></div>`).join('');
 }
 
 /* ════════════════════════════════════════
