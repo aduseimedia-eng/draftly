@@ -1562,6 +1562,20 @@ body.on-homepage .app-wrapper{display:none !important}
 .hp-minimal-proof{margin-top:52px;border-color:#d9d8d2;color:#7a7e80;gap:18px}.hp-proof-item{display:inline-flex;align-items:center;gap:6px}.hp-proof-item svg{width:14px;height:14px;color:#526f62;stroke-width:2}.hp-preview{position:relative;max-width:340px;justify-self:end;width:100%;padding:15px 0 22px 16px}.hp-paper{position:relative;background:#fff;min-height:438px;padding:32px 30px;box-shadow:0 20px 45px rgba(32,46,62,.13),0 2px 6px rgba(32,46,62,.08);border:1px solid #e9e7e2}.hp-paper::after{content:'';position:absolute;width:100%;height:100%;left:-16px;top:16px;border:1px solid #d5d5cf;z-index:-1}.hp-paper-head{display:flex;align-items:center;gap:12px}.hp-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#263a54;color:#fff;font:600 15px 'Inter',sans-serif}.hp-paper-name{color:#25374d;font:700 17px 'Inter',sans-serif}.hp-paper-role{margin-top:3px;color:#85909b;font-size:9px;text-transform:uppercase;letter-spacing:.08em}.hp-paper-rule{height:1px;background:#dae0e3;margin:23px 0 21px}.hp-paper-section{margin:19px 0 9px;color:#526a80;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.hp-paper-lines{display:grid;gap:6px}.hp-paper-lines i{height:4px;width:100%;background:#e6e9e9;display:block}.hp-paper-lines .short{width:58%}.hp-paper-lines .mid{width:80%}.hp-paper-job{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;color:#34495e;margin:13px 0 8px}.hp-paper-job b{font-size:10px}.hp-paper-job span{font-size:8px;color:#89939a}.hp-preview-label{position:absolute;bottom:0;left:0;color:#71808c;font-size:10px;letter-spacing:.04em}.hp-preview-label span{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#6e9277}.hp-footer{max-width:1240px;padding:18px 40px 28px;color:#9b9b96}.hp-footer a{color:#68717a}
 @media(max-width:760px){.hp-nav{padding:20px 24px}.hp-hero{display:block;padding:70px 24px 65px}.hp-title{font-size:clamp(45px,12vw,60px)}.hp-preview{display:none}.hp-footer{padding:18px 24px 26px}.hp-minimal-proof{margin-top:44px;flex-wrap:wrap;gap:10px 16px}.hp-btns{flex-direction:row}}
 </style>
+<style>
+/* Unified CV headers: one solid selected accent per template */
+.cv-classic .cv-head,.cv-professional .cv-head,.cv-creative .cv-head,.cv-executive .cv-head,.cv-corporate .cv-head,.cv-bold .cv-head{background:var(--th) !important}
+.cv-creative .cv-head::before{display:none}
+.cv-minimal .cv-head,.cv-elegant .cv-head,.cv-academic .cv-head,.cv-tech .cv-head{background:var(--th);color:#fff;border:0;padding:38px 52px;box-sizing:border-box}
+.cv-minimal .cv-name,.cv-elegant .cv-name,.cv-academic .cv-name,.cv-tech .cv-name{color:#fff}
+.cv-minimal .cv-role,.cv-elegant .cv-role,.cv-academic .cv-role,.cv-tech .cv-role{color:rgba(255,255,255,.84)}
+.cv-minimal .cv-contact,.cv-elegant .cv-contact,.cv-academic .cv-contact,.cv-tech .cv-contact{color:rgba(255,255,255,.76)}
+.cv-elegant .cv-accent{background:rgba(255,255,255,.65)}
+.cv-tech .cv-name::before,.cv-tech .cv-role::before{color:rgba(255,255,255,.72)}
+.cv-magazine .cv-head-left,.cv-magazine .cv-head-right{background:var(--th);border:0;color:#fff}
+.cv-magazine .cv-contact,.cv-magazine .cv-contact-label{color:rgba(255,255,255,.82)}
+.cv-magazine .cv-contact-label{opacity:.72}
+</style>
 </head>
 <body class="on-homepage">
 
