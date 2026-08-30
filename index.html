@@ -1533,17 +1533,40 @@ body.on-homepage .app-wrapper{display:none !important}
   .hp-stat-num{font-size:24px}
 }
 </style>
+
+<style>
+/* Minimal landing page refresh */
+#homepage{background:#fcfcfb;color:#171717}
+#homepage .hp-grid,#homepage .hp-orb1,#homepage .hp-orb2,#homepage .hp-orb3{display:none}
+.hp-nav{max-width:1180px;width:100%;margin:0 auto;padding:24px 32px;border-bottom:1px solid #e9e9e6}
+.hp-nav-logo{gap:9px}.hp-nav-logobox{width:32px;height:32px;border-radius:8px;background:#171717;box-shadow:none;font-size:12px}
+.hp-nav-name{font-size:17px;color:#171717;letter-spacing:-.45px}.hp-nav-sub{display:none}
+.hp-nav-cta{background:#171717;border-radius:8px;padding:10px 16px;box-shadow:none;font-size:12px}.hp-nav-cta:hover{background:#343434;transform:none;box-shadow:none}
+.hp-hero{max-width:760px;width:100%;margin:0 auto;padding:clamp(80px,15vh,148px) 32px 80px;align-items:flex-start;text-align:left;justify-content:flex-start}
+.hp-eyebrow{background:transparent;border:0;border-radius:0;padding:0;color:#666;font-size:11px;letter-spacing:.08em;margin-bottom:22px;text-transform:uppercase;animation:none}.hp-eyebrow-dot{display:none}
+.hp-title{color:#171717;font-size:clamp(46px,7vw,76px);line-height:1.04;letter-spacing:-.065em;margin:0 0 22px;animation:none}.hp-title-line2{display:inline;background:none;-webkit-text-fill-color:#171717;filter:none}
+.hp-subtitle{color:#666;font-size:17px;line-height:1.65;max-width:560px;margin:0 0 32px;animation:none}
+.hp-btns{justify-content:flex-start;gap:10px;margin:0;animation:none}.hp-btn-primary{background:#171717;border-radius:8px;padding:14px 19px;font-size:14px;box-shadow:none;gap:8px}.hp-btn-primary::before{display:none}.hp-btn-primary:hover{background:#343434;transform:none;box-shadow:none}
+.hp-btn-ghost{color:#171717;border:1px solid #d8d8d5;border-radius:8px;padding:14px 18px;font-size:14px;background:transparent;backdrop-filter:none}.hp-btn-ghost:hover{color:#171717;background:#f2f2ef;border-color:#d8d8d5}
+.hp-cards,.hp-stats{display:none}
+.hp-minimal-proof{display:flex;align-items:center;gap:12px;margin-top:64px;padding-top:22px;border-top:1px solid #e5e5e2;width:100%;font-size:12px;color:#777}.hp-minimal-proof strong{font-weight:600;color:#333}
+.hp-footer{max-width:1180px;width:100%;margin:0 auto;padding:20px 32px 28px;text-align:left;color:#999;border:0;font-size:11px}.hp-footer a{color:#666}
+@media(max-width:640px){.hp-nav{padding:18px 20px}.hp-nav-cta{padding:9px 12px}.hp-nav-cta svg{display:none}.hp-hero{padding:84px 24px 56px}.hp-title{font-size:clamp(42px,13vw,58px)}.hp-subtitle{font-size:15px}.hp-btns{align-items:flex-start;width:auto}.hp-btn-primary,.hp-btn-ghost{justify-content:center}.hp-minimal-proof{margin-top:46px;line-height:1.5}.hp-footer{padding:18px 24px 24px}}
+</style>
+<style>
+/* Editorial landing page refinement */
+#homepage{background:#f6f5f1}
+.hp-nav{max-width:1240px;padding:26px 40px;border-bottom:0}.hp-nav-logobox{background:#263a54;border-radius:7px}.hp-nav-name{color:#1c2d43;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:-.6px}.hp-nav-cta{background:#263a54;border-radius:6px;padding:11px 17px}.hp-nav-cta:hover,.hp-btn-primary:hover{background:#182b43}
+.hp-hero{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(310px,.72fr);gap:clamp(54px,9vw,130px);align-items:center;padding:clamp(72px,13vh,126px) 32px 78px}
+.hp-copy{max-width:590px}.hp-eyebrow{color:#49637d;font-size:10px;font-weight:700;letter-spacing:.14em;margin-bottom:20px}.hp-title{font-family:'Playfair Display',Georgia,serif;color:#1c2d43;font-size:clamp(48px,5.2vw,70px);font-weight:700;letter-spacing:-.055em;line-height:1.06;margin-bottom:22px}.hp-title-line2{-webkit-text-fill-color:#58718a;color:#58718a}.hp-subtitle{max-width:500px;color:#5f6770;font-size:16px;line-height:1.72;margin-bottom:34px}.hp-btn-primary{background:#263a54;border-radius:6px;padding:14px 20px}.hp-btn-ghost{border-color:#bac1c7;border-radius:6px;color:#34495e;padding:14px 18px}.hp-btn-ghost:hover{color:#263a54;background:#ecebe6;border-color:#a9b2bb}
+.hp-minimal-proof{margin-top:52px;border-color:#d9d8d2;color:#7a7e80}.hp-minimal-proof strong{color:#34495e}.hp-preview{position:relative;max-width:340px;justify-self:end;width:100%;padding:15px 0 22px 16px}.hp-paper{position:relative;background:#fff;min-height:438px;padding:32px 30px;box-shadow:0 20px 45px rgba(32,46,62,.13),0 2px 6px rgba(32,46,62,.08);border:1px solid #e9e7e2}.hp-paper::after{content:'';position:absolute;width:100%;height:100%;left:-16px;top:16px;border:1px solid #d5d5cf;z-index:-1}.hp-paper-head{display:flex;align-items:center;gap:12px}.hp-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#263a54;color:#fff;font:600 15px 'Playfair Display',serif}.hp-paper-name{color:#25374d;font:700 17px 'Playfair Display',serif}.hp-paper-role{margin-top:3px;color:#85909b;font-size:9px;text-transform:uppercase;letter-spacing:.08em}.hp-paper-rule{height:1px;background:#dae0e3;margin:23px 0 21px}.hp-paper-section{margin:19px 0 9px;color:#526a80;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.hp-paper-lines{display:grid;gap:6px}.hp-paper-lines i{height:4px;width:100%;background:#e6e9e9;display:block}.hp-paper-lines .short{width:58%}.hp-paper-lines .mid{width:80%}.hp-paper-job{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;color:#34495e;margin:13px 0 8px}.hp-paper-job b{font-size:10px}.hp-paper-job span{font-size:8px;color:#89939a}.hp-preview-label{position:absolute;bottom:0;left:0;color:#71808c;font-size:10px;letter-spacing:.04em}.hp-preview-label span{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#6e9277}.hp-footer{max-width:1240px;padding:18px 40px 28px;color:#9b9b96}.hp-footer a{color:#68717a}
+@media(max-width:760px){.hp-nav{padding:20px 24px}.hp-hero{display:block;padding:70px 24px 65px}.hp-title{font-size:clamp(45px,12vw,60px)}.hp-preview{display:none}.hp-footer{padding:18px 24px 26px}.hp-minimal-proof{margin-top:44px}.hp-btns{flex-direction:row}}
+</style>
 </head>
 <body class="on-homepage">
 
 <!-- ═══════════════════ HOMEPAGE ═══════════════════ -->
 <div id="homepage">
-
-  <!-- Background layers -->
-  <div class="hp-grid"></div>
-  <div class="hp-orb1"></div>
-  <div class="hp-orb2"></div>
-  <div class="hp-orb3"></div>
 
   <!-- Navbar -->
   <nav class="hp-nav">
@@ -1556,7 +1579,7 @@ body.on-homepage .app-wrapper{display:none !important}
     </div>
     <div class="hp-nav-right">
       <button class="hp-nav-cta" onclick="startApp()">
-        Get Started
+        Start building
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:4px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -1565,28 +1588,56 @@ body.on-homepage .app-wrapper{display:none !important}
   <!-- Hero -->
   <div class="hp-hero">
 
+    <div class="hp-copy">
     <div class="hp-eyebrow">
       <span class="hp-eyebrow-dot"></span>
-      100% Free &nbsp;·&nbsp; No sign-up &nbsp;·&nbsp; Instant PDF
+      A simpler way to make your CV
     </div>
 
     <h1 class="hp-title">
-      Your next job starts<br>
-      <span class="hp-title-line2">with a great CV</span>
+      Create a CV that<br>
+      <span class="hp-title-line2">gets you noticed.</span>
     </h1>
 
     <p class="hp-subtitle">
-      Build a stunning, professional CV in minutes — 14 templates, AI summaries, cover letters, ATS scoring, and one-click PDF export.
+      A focused CV builder with polished templates, useful writing tools, and fast PDF export. No sign-up required.
     </p>
 
     <div class="hp-btns">
       <button class="hp-btn-primary" onclick="startApp()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        Build My CV — Free
+        Create my CV
       </button>
       <button class="hp-btn-ghost" onclick="startApp()">
-        Explore Templates →
+        View templates
       </button>
+    </div>
+
+    <div class="hp-minimal-proof">
+      <strong>Free to use</strong>
+      <span>•</span>
+      <span>14 templates</span>
+      <span>•</span>
+      <span>Export to PDF</span>
+    </div>
+    </div>
+
+    <div class="hp-preview" aria-hidden="true">
+      <div class="hp-paper">
+        <div class="hp-paper-head">
+          <div class="hp-avatar">A</div>
+          <div><div class="hp-paper-name">Amara Mensah</div><div class="hp-paper-role">Product Designer</div></div>
+        </div>
+        <div class="hp-paper-rule"></div>
+        <div class="hp-paper-section">Profile</div>
+        <div class="hp-paper-lines"><i></i><i></i><i class="short"></i></div>
+        <div class="hp-paper-section">Experience</div>
+        <div class="hp-paper-job"><b>Senior Product Designer</b><span>2022 — Present</span></div>
+        <div class="hp-paper-lines"><i></i><i class="mid"></i></div>
+        <div class="hp-paper-job"><b>Product Designer</b><span>2019 — 2022</span></div>
+        <div class="hp-paper-lines"><i></i><i class="short"></i></div>
+      </div>
+      <div class="hp-preview-label"><span></span> Built with Draftly</div>
     </div>
 
     <!-- Feature cards -->
